@@ -6,7 +6,7 @@
     <meta name="description" content="BEK24Store — Smart and Reliable technology, with personal help choosing your next device.">
     <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('css/storefront.css') }}?v=12">
+    <link rel="stylesheet" href="{{ asset('css/storefront.css') }}?v=13">
     <link rel="stylesheet" href="{{ asset('css/mobile-header.css') }}?v=1">
 </head>
 <body class="storefront-body">
