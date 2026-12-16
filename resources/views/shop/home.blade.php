@@ -15,12 +15,12 @@
             @if($featured->isNotEmpty())
                 @php
                     $heroThemes = [
-                        ['gradient' => 'linear-gradient(112deg, #ffd43b 0%, #ff8a00 50%, #e93424 100%)', 'accent' => '224, 65, 24'],
-                        ['gradient' => 'linear-gradient(112deg, #ffc928 0%, #ff6500 49%, #d71920 100%)', 'accent' => '205, 35, 27'],
-                        ['gradient' => 'linear-gradient(112deg, #ffb52e 0%, #f4471e 50%, #c9252a 100%)', 'accent' => '196, 37, 42'],
-                        ['gradient' => 'linear-gradient(112deg, #ffd12f 0%, #ff7100 51%, #dc2f24 100%)', 'accent' => '220, 47, 36'],
-                        ['gradient' => 'linear-gradient(112deg, #ffc300 0%, #ff4d00 48%, #c1121f 100%)', 'accent' => '193, 18, 31'],
-                        ['gradient' => 'linear-gradient(112deg, #ff9f1c 0%, #f04438 52%, #b91c2b 100%)', 'accent' => '185, 28, 43'],
+                        ['gradient' => 'linear-gradient(112deg, #b42318 0%, #ef4b22 48%, #ffd166 100%)', 'accent' => '180, 35, 24'],
+                        ['gradient' => 'linear-gradient(112deg, #c62828 0%, #f45b2a 48%, #ffca58 100%)', 'accent' => '198, 40, 34'],
+                        ['gradient' => 'linear-gradient(112deg, #a91d24 0%, #e94f37 49%, #ffe08a 100%)', 'accent' => '169, 29, 36'],
+                        ['gradient' => 'linear-gradient(112deg, #bd2c1b 0%, #f85b16 50%, #ffd05a 100%)', 'accent' => '189, 44, 27'],
+                        ['gradient' => 'linear-gradient(112deg, #9f1239 0%, #e33d28 48%, #ffc847 100%)', 'accent' => '159, 18, 57'],
+                        ['gradient' => 'linear-gradient(112deg, #c51e1e 0%, #ff5c00 48%, #ffe14d 100%)', 'accent' => '197, 30, 30'],
                     ];
                     shuffle($heroThemes);
                 @endphp
