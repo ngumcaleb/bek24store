@@ -6,9 +6,9 @@
     <meta name="description" content="BEK24Store — Smart and Reliable technology, with personal help choosing your next device.">
     <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('css/storefront.css') }}?v=14">
+    <link rel="stylesheet" href="{{ asset('css/storefront.css') }}?v=15">
     <link rel="stylesheet" href="{{ asset('css/mobile-header.css') }}?v=1">
-    <link rel="stylesheet" href="{{ asset('css/search-suggestions.css') }}?v=1">
+    <link rel="stylesheet" href="{{ asset('css/search-suggestions.css') }}?v=2">
 </head>
 <body class="storefront-body">
 <div class="classic-topline"><div class="classic-wrap"><span>Welcome to BEK24Store</span><span>Smart and Reliable technology</span><span><a href="{{ route('shop.contact') }}">Customer support</a><b>·</b><a href="{{ route('login') }}">Admin sign in</a></span></div></div>
