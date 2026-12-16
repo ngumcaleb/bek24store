@@ -1,0 +1,3 @@
+@extends('layouts.shop')
+@section('title', 'Talk to us — BEK24Store')
+@section('content')<div class="container contact-page"><span class="eyebrow">WE’RE RIGHT HERE</span><h1>Good advice is<br><em>just a message away.</em></h1><p>Tell us what you’re looking for, ask about a product, or just say hello. A real BEK24Store person will get back to you.</p><a class="button button-whatsapp button-large" target="_blank" rel="noopener" href="https://wa.me/{{ config('shop.whatsapp_number') }}?text={{ urlencode('Hello BEK24Store, I have a question.') }}">Start a WhatsApp conversation <span>↗</span></a><a href="{{ route('shop.home') }}" class="text-link">Or browse the collection →</a></div>@endsection

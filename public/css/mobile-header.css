@@ -1,0 +1,90 @@
+@media (max-width: 620px) {
+    .classic-head-inner {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-areas: "brand whatsapp" "search search";
+        align-items: center;
+        gap: 10px;
+        height: auto;
+        min-height: 0;
+        padding: 10px 0;
+    }
+
+    .classic-logo {
+        grid-area: brand;
+        min-width: 0;
+        gap: 6px;
+    }
+
+    .classic-logo > span {
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .classic-search {
+        grid-area: search;
+        order: initial;
+        width: 100%;
+        max-width: none;
+        min-width: 0;
+        height: 40px;
+        flex: none;
+    }
+
+    .classic-search input {
+        min-width: 0;
+        width: 100%;
+        font-size: 14px;
+    }
+
+    .classic-search button {
+        flex: 0 0 40px;
+    }
+
+    .classic-contact {
+        display: none;
+    }
+
+    .classic-whatsapp {
+        grid-area: whatsapp;
+        justify-self: end;
+        margin: 0;
+        white-space: nowrap;
+    }
+
+    .classic-nav {
+        position: relative;
+        z-index: 2;
+    }
+
+    .classic-nav-inner {
+        height: 42px;
+        overflow-x: auto;
+        overflow-y: hidden;
+        scrollbar-width: none;
+    }
+
+    .classic-nav-inner::-webkit-scrollbar {
+        display: none;
+    }
+}
+
+@media (max-width: 360px) {
+    .classic-logo {
+        font-size: 16px;
+    }
+
+    .classic-logo .classic-logo-image {
+        width: 32px;
+        height: 32px;
+        flex-basis: 32px;
+    }
+
+    .classic-whatsapp {
+        height: 36px;
+        padding: 0 7px;
+        font-size: 11px;
+    }
+}
