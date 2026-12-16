@@ -13,16 +13,21 @@
     <div class="classic-content">
         <section class="classic-hero" data-hero-carousel aria-roledescription="carousel" aria-label="Featured products">
             @if($featured->isNotEmpty())
-                @php($heroGradients = [
-                    'linear-gradient(112deg, #f3f8ff 0%, #d9ebff 48%, #77baff 100%)',
-                    'linear-gradient(112deg, #f4f7ff 0%, #dce5ff 48%, #92aaff 100%)',
-                    'linear-gradient(112deg, #effbff 0%, #d1f1ff 48%, #71d1ff 100%)',
-                    'linear-gradient(112deg, #f4f7ff 0%, #e2dcff 48%, #a6a1ff 100%)',
-                    'linear-gradient(112deg, #f1f8ff 0%, #d8edff 48%, #69b7ff 100%)',
-                ])
+                @php
+                    $heroThemes = [
+                        ['gradient' => 'linear-gradient(112deg, #fff8ed 0%, #ffe4c2 48%, #ffab55 100%)', 'accent' => '242, 125, 32'],
+                        ['gradient' => 'linear-gradient(112deg, #fff3f1 0%, #ffd9d4 48%, #fa8580 100%)', 'accent' => '222, 73, 69'],
+                        ['gradient' => 'linear-gradient(112deg, #f7f2ff 0%, #e5d8ff 48%, #ad91f3 100%)', 'accent' => '112, 80, 190'],
+                        ['gradient' => 'linear-gradient(112deg, #effcf7 0%, #d1f2e5 48%, #75d4b3 100%)', 'accent' => '34, 139, 111'],
+                        ['gradient' => 'linear-gradient(112deg, #fff9e9 0%, #ffedbd 48%, #ffc14e 100%)', 'accent' => '196, 135, 24'],
+                        ['gradient' => 'linear-gradient(112deg, #f1f8ff 0%, #d8edff 48%, #69b7ff 100%)', 'accent' => '0, 100, 210'],
+                    ];
+                    shuffle($heroThemes);
+                @endphp
                 <div class="hero-carousel-track">
                     @foreach($featured as $index => $slide)
-                        <article class="hero-slide {{ $index === 0 ? 'is-active' : '' }}" style="--hero-gradient: {{ $heroGradients[array_rand($heroGradients)] }}" data-hero-slide aria-hidden="{{ $index === 0 ? 'false' : 'true' }}">
+                        @php($heroTheme = $heroThemes[$index % count($heroThemes)])
+                        <article class="hero-slide {{ $index === 0 ? 'is-active' : '' }}" style="--hero-gradient: {{ $heroTheme['gradient'] }}; --hero-accent-rgb: {{ $heroTheme['accent'] }}" data-hero-slide aria-hidden="{{ $index === 0 ? 'false' : 'true' }}">
                             <div class="classic-hero-copy"><span class="classic-kicker">{{ strtoupper($slide->category?->name ?? 'BEK24STORE PICK') }} · FEATURED</span><h1>{{ $slide->name }}</h1><p>{{ \Illuminate\Support\Str::limit($slide->description ?: 'A thoughtful tech pick, selected for everyday life.', 105) }}</p><div class="hero-slide-price">{{ number_format((float)$slide->price, 0) }} <small>{{ config('shop.currency') }}</small></div><a class="orange-button" href="{{ route('shop.products.show', $slide) }}">DISCOVER THIS PRODUCT</a></div>
                             <div class="classic-hero-art"><div class="hero-circle circle-back"></div><div class="hero-circle circle-front"></div>@if($slide->image_src)<img src="{{ $slide->image_src }}" alt="{{ $slide->name }}">@else<div class="hero-placeholder">B<span>24</span></div>@endif<a class="hero-product-label" href="{{ route('shop.products.show', $slide) }}"><small>FEATURED PICK</small><b>{{ $slide->name }}</b><strong>{{ number_format((float)$slide->price, 0) }} {{ config('shop.currency') }}</strong></a></div>
                         </article>
