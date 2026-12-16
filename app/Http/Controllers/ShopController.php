@@ -8,6 +8,38 @@ use Illuminate\Http\Request;
 
 class ShopController extends Controller
 {
+    public function suggestions(Request $request)
+    {
+        $search = $request->query('q');
+        $search = is_string($search) ? trim($search) : '';
+
+        if (mb_strlen($search) < 2 || mb_strlen($search) > 80) {
+            return response()->json([]);
+        }
+
+        $term = '%'.$search.'%';
+        $suggestions = Product::with('category:id,name')
+            ->where('is_active', true)
+            ->where(fn ($query) => $query
+                ->where('name', 'like', $term)
+                ->orWhere('sku', 'like', $term)
+                ->orWhere('description', 'like', $term))
+            ->orderByDesc('is_featured')
+            ->orderBy('name')
+            ->limit(6)
+            ->get(['id', 'category_id', 'name', 'slug', 'price', 'image_path', 'image_url'])
+            ->map(fn (Product $product) => [
+                'name' => $product->name,
+                'category' => $product->category?->name,
+                'price' => number_format((float) $product->price, 0),
+                'currency' => config('shop.currency'),
+                'image' => $product->image_src,
+                'url' => route('shop.products.show', $product),
+            ]);
+
+        return response()->json($suggestions);
+    }
+
     public function index(Request $request)
     {
         $categories = Category::where('is_active', true)->withCount(['products' => fn ($q) => $q->where('is_active', true)])->orderBy('name')->get();

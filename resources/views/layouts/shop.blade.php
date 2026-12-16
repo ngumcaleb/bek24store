@@ -8,12 +8,19 @@
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/storefront.css') }}?v=14">
     <link rel="stylesheet" href="{{ asset('css/mobile-header.css') }}?v=1">
+    <link rel="stylesheet" href="{{ asset('css/search-suggestions.css') }}?v=1">
 </head>
 <body class="storefront-body">
 <div class="classic-topline"><div class="classic-wrap"><span>Welcome to BEK24Store</span><span>Smart and Reliable technology</span><span><a href="{{ route('shop.contact') }}">Customer support</a><b>·</b><a href="{{ route('login') }}">Admin sign in</a></span></div></div>
 <header class="classic-header"><div class="classic-wrap classic-head-inner">
     <a class="classic-logo" href="{{ route('shop.home') }}"><img class="classic-logo-image" src="{{ asset('images/bek24store-logo.png') }}" alt=""><span>BEK24Store</span></a>
-    <form class="classic-search" action="{{ route('shop.home') }}"><input type="search" name="q" value="{{ request('q') }}" placeholder="Search our collection..."><button aria-label="Search">⌕</button></form>
+    <form class="classic-search" action="{{ route('shop.home') }}" data-product-search data-suggestions-url="{{ route('shop.search.suggestions') }}">
+        <div class="classic-search-field">
+            <input type="search" name="q" value="{{ request('q') }}" placeholder="Search our collection..." autocomplete="off" role="combobox" aria-autocomplete="list" aria-haspopup="listbox" aria-expanded="false" aria-controls="product-search-suggestions" data-search-input>
+            <div class="search-suggestions" id="product-search-suggestions" role="listbox" aria-label="Product suggestions" hidden></div>
+        </div>
+        <button type="submit" aria-label="Search">⌕</button>
+    </form>
     <a class="classic-contact" href="{{ route('shop.contact') }}"><span>♧</span><span><small>Need a hand?</small><b>Talk to us</b></span></a>
     <a class="classic-whatsapp" target="_blank" rel="noopener" href="https://wa.me/{{ config('shop.whatsapp_number') }}?text={{ urlencode('Hello BEK24Store, I have a question.') }}"><span>◉</span><b>WhatsApp</b></a>
 </div></header>
@@ -21,4 +28,5 @@
 <main>@yield('content')</main>
 <footer class="classic-footer"><div class="classic-wrap footer-columns"><div class="footer-about"><a class="classic-logo footer-logo" href="{{ route('shop.home') }}"><img class="classic-logo-image" src="{{ asset('images/bek24store-logo.png') }}" alt=""><span>BEK24Store</span></a><p>Good technology should make everyday life better. We bring together useful devices, honest service, and personal support.</p><div class="footer-social"><a href="{{ route('shop.contact') }}">f</a><a href="{{ route('shop.contact') }}">◎</a><a href="{{ route('shop.contact') }}">◉</a></div></div><div><h4>Customer service</h4><a href="{{ route('shop.contact') }}">Contact us</a><a href="{{ route('shop.contact') }}">Product advice</a><a href="{{ route('shop.home') }}#collection">Browse products</a></div><div><h4>Explore BEK24Store</h4><a href="{{ route('shop.home') }}">Home</a><a href="{{ route('shop.home') }}#featured">Featured collection</a><a href="{{ route('login') }}">Admin sign in</a></div><div><h4>Get in touch</h4><p>Questions about a product? We’re happy to help you find the right fit.</p><a class="footer-whatsapp" target="_blank" rel="noopener" href="https://wa.me/{{ config('shop.whatsapp_number') }}?text={{ urlencode('Hello BEK24Store, I have a question.') }}">Chat with us on WhatsApp ↗</a></div></div><div class="footer-legal"><div class="classic-wrap"><span>© {{ date('Y') }} BEK24Store. All rights reserved.</span><span>Considered tech, friendly service.</span></div></div></footer>
 <script src="{{ asset('js/storefront.js') }}" defer></script>
+<script src="{{ asset('js/product-search.js') }}" defer></script>
 </body></html>

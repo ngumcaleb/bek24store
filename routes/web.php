@@ -8,6 +8,7 @@ use App\Http\Controllers\ShopController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [ShopController::class, 'index'])->name('shop.home');
+Route::get('/search/suggestions', [ShopController::class, 'suggestions'])->name('shop.search.suggestions');
 Route::get('/products/{product:slug}', [ShopController::class, 'show'])->name('shop.products.show');
 Route::get('/contact', [ShopController::class, 'contact'])->name('shop.contact');
 
