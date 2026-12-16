@@ -13,9 +13,16 @@
     <div class="classic-content">
         <section class="classic-hero" data-hero-carousel aria-roledescription="carousel" aria-label="Featured products">
             @if($featured->isNotEmpty())
+                @php($heroGradients = [
+                    'linear-gradient(118deg, #eaf4ff 0%, #d5e9ff 52%, #f2f7ff 100%)',
+                    'linear-gradient(118deg, #e8f0ff 0%, #d8e3ff 50%, #f2f1ff 100%)',
+                    'linear-gradient(118deg, #e4f7ff 0%, #ccecff 52%, #eff9ff 100%)',
+                    'linear-gradient(118deg, #eaf3ff 0%, #d2e5ff 48%, #eef6ff 100%)',
+                    'linear-gradient(118deg, #e8f5ff 0%, #d7efff 50%, #eef4ff 100%)',
+                ])
                 <div class="hero-carousel-track">
                     @foreach($featured as $index => $slide)
-                        <article class="hero-slide {{ $index === 0 ? 'is-active' : '' }}" data-hero-slide aria-hidden="{{ $index === 0 ? 'false' : 'true' }}">
+                        <article class="hero-slide {{ $index === 0 ? 'is-active' : '' }}" style="--hero-gradient: {{ $heroGradients[array_rand($heroGradients)] }}" data-hero-slide aria-hidden="{{ $index === 0 ? 'false' : 'true' }}">
                             <div class="classic-hero-copy"><span class="classic-kicker">{{ strtoupper($slide->category?->name ?? 'BEK24STORE PICK') }} · FEATURED</span><h1>{{ $slide->name }}</h1><p>{{ \Illuminate\Support\Str::limit($slide->description ?: 'A thoughtful tech pick, selected for everyday life.', 105) }}</p><div class="hero-slide-price">{{ number_format((float)$slide->price, 0) }} <small>{{ config('shop.currency') }}</small></div><a class="orange-button" href="{{ route('shop.products.show', $slide) }}">DISCOVER THIS PRODUCT</a></div>
                             <div class="classic-hero-art"><div class="hero-circle circle-back"></div><div class="hero-circle circle-front"></div>@if($slide->image_src)<img src="{{ $slide->image_src }}" alt="{{ $slide->name }}">@else<div class="hero-placeholder">B<span>24</span></div>@endif<a class="hero-product-label" href="{{ route('shop.products.show', $slide) }}"><small>FEATURED PICK</small><b>{{ $slide->name }}</b><strong>{{ number_format((float)$slide->price, 0) }} {{ config('shop.currency') }}</strong></a></div>
                         </article>
