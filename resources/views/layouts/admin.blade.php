@@ -8,6 +8,7 @@
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/bek24store.css?v=6') }}">
     <link rel="stylesheet" href="{{ asset('css/admin-responsive.css?v=1') }}">
+    <link rel="stylesheet" href="{{ asset('css/admin-theme.css?v=1') }}">
 </head>
 <body class="admin-body">
     <aside class="admin-sidebar">
