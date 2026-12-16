@@ -14,11 +14,11 @@
         <section class="classic-hero" data-hero-carousel aria-roledescription="carousel" aria-label="Featured products">
             @if($featured->isNotEmpty())
                 @php($heroGradients = [
-                    'linear-gradient(118deg, #eaf4ff 0%, #d5e9ff 52%, #f2f7ff 100%)',
-                    'linear-gradient(118deg, #e8f0ff 0%, #d8e3ff 50%, #f2f1ff 100%)',
-                    'linear-gradient(118deg, #e4f7ff 0%, #ccecff 52%, #eff9ff 100%)',
-                    'linear-gradient(118deg, #eaf3ff 0%, #d2e5ff 48%, #eef6ff 100%)',
-                    'linear-gradient(118deg, #e8f5ff 0%, #d7efff 50%, #eef4ff 100%)',
+                    'linear-gradient(112deg, #f3f8ff 0%, #d9ebff 48%, #77baff 100%)',
+                    'linear-gradient(112deg, #f4f7ff 0%, #dce5ff 48%, #92aaff 100%)',
+                    'linear-gradient(112deg, #effbff 0%, #d1f1ff 48%, #71d1ff 100%)',
+                    'linear-gradient(112deg, #f4f7ff 0%, #e2dcff 48%, #a6a1ff 100%)',
+                    'linear-gradient(112deg, #f1f8ff 0%, #d8edff 48%, #69b7ff 100%)',
                 ])
                 <div class="hero-carousel-track">
                     @foreach($featured as $index => $slide)
