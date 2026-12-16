@@ -73,3 +73,6 @@ body.storefront-body{font-size:15px;line-height:1.5}.classic-topline{height:32px
 .hero-slide .classic-kicker{opacity:.92}
 .hero-slide .hero-slide-price,.hero-slide .hero-slide-price small{color:#ffb000}
 .hero-slide .hero-product-label strong{color:#e98200}
+.hero-slide .hero-slide-price{font-size:20px;line-height:1.2;font-weight:800;margin:4px 0 14px}
+.hero-slide .hero-slide-price small{font-size:13px}
+@media(max-width:620px){.hero-slide .hero-slide-price{font-size:17px;margin:2px 0 10px}.hero-slide .hero-slide-price small{font-size:12px}}
