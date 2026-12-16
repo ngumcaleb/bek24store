@@ -105,7 +105,9 @@
             const products = await response.json();
             if (input.value.trim() === query) renderSuggestions(products, query);
         } catch (error) {
-            if (error.name !== 'AbortError' && input.value.trim() === query) closeSuggestions();
+            if (error.name !== 'AbortError' && input.value.trim() === query) {
+                showMessage('Suggestions are temporarily unavailable. Press Enter to search.');
+            }
         }
     };
 
