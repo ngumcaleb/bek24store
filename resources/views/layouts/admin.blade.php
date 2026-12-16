@@ -8,7 +8,7 @@
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/bek24store.css?v=6') }}">
     <link rel="stylesheet" href="{{ asset('css/admin-responsive.css?v=1') }}">
-    <link rel="stylesheet" href="{{ asset('css/admin-theme.css?v=1') }}">
+    <link rel="stylesheet" href="{{ asset('css/admin-theme.css?v=2') }}">
 </head>
 <body class="admin-body">
     <aside class="admin-sidebar">
@@ -26,7 +26,33 @@
     </aside>
     <div class="admin-main">
         <header class="admin-topbar"><div><span class="admin-top-note">BEK24STORE / {{ strtoupper(str_replace('.', ' / ', request()->route()?->getName() ?? 'ADMIN')) }}</span></div><a href="{{ route('shop.home') }}" target="_blank">View store ↗</a></header>
-        <main class="admin-content">@if(session('success'))<div class="flash-success">{{ session('success') }}</div>@endif @if($errors->any())<div class="flash-error">{{ $errors->first() }}</div>@endif @yield('content')</main>
+        <div class="admin-content-shell">
+            <main class="admin-content">
+                @unless(request()->routeIs('admin.products.index'))
+                    <form class="admin-global-search" method="GET" action="{{ route('admin.products.index') }}">
+                        <span aria-hidden="true">⌕</span>
+                        <input type="search" name="q" value="{{ request('q') }}" placeholder="Search your products..." aria-label="Search products">
+                        <button type="submit">Search</button>
+                    </form>
+                @endunless
+                @if(session('success'))<div class="flash-success">{{ session('success') }}</div>@endif @if($errors->any())<div class="flash-error">{{ $errors->first() }}</div>@endif @yield('content')
+            </main>
+            <aside class="admin-utility" aria-label="Workspace shortcuts">
+                <div class="admin-utility-heading"><span>YOUR WORKSPACE</span><b>Quick access</b></div>
+                <section class="admin-utility-card">
+                    <a class="admin-utility-action" href="{{ route('admin.products.create') }}"><span class="utility-icon utility-blue">＋</span><span><b>Add a product</b><small>List a new item in your store</small></span><i>›</i></a>
+                    <a class="admin-utility-action" href="{{ route('admin.products.index') }}"><span class="utility-icon utility-violet">▧</span><span><b>Manage products</b><small>Update prices, photos, and stock</small></span><i>›</i></a>
+                    <a class="admin-utility-action" href="{{ route('admin.categories.index') }}"><span class="utility-icon utility-amber">◇</span><span><b>Manage categories</b><small>Keep your collection organized</small></span><i>›</i></a>
+                </section>
+                <section class="admin-store-preview">
+                    <span>YOUR STOREFRONT</span>
+                    <b>Smart and Reliable</b>
+                    <p>See your live collection as customers see it.</p>
+                    <a href="{{ route('shop.home') }}" target="_blank" rel="noopener">Open storefront <span>↗</span></a>
+                </section>
+                <section class="admin-utility-note"><span>BEK24STORE</span><p>One thoughtful update at a time keeps your store feeling fresh.</p></section>
+            </aside>
+        </div>
     </div>
 </body>
 </html>
