@@ -26,9 +26,7 @@
     const stopTimer = () => window.clearInterval(timer);
     const startTimer = () => {
         stopTimer();
-        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-            timer = window.setInterval(() => showSlide(activeIndex + 1), 4000);
-        }
+        timer = window.setInterval(() => showSlide(activeIndex + 1), 4000);
     };
 
     carousel.querySelector('[data-hero-prev]')?.addEventListener('click', () => {
@@ -48,8 +46,6 @@
         });
     });
 
-    carousel.addEventListener('mouseenter', stopTimer);
-    carousel.addEventListener('mouseleave', startTimer);
     carousel.addEventListener('focusin', stopTimer);
     carousel.addEventListener('focusout', (event) => {
         if (!carousel.contains(event.relatedTarget)) startTimer();
