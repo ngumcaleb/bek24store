@@ -6,9 +6,9 @@
     <meta name="description" content="BEK24Store — Smart and Reliable technology, with personal help choosing your next device.">
     <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('css/storefront.css') }}?v=15">
+    <link rel="stylesheet" href="{{ asset('css/storefront.css') }}?v=16">
     <link rel="stylesheet" href="{{ asset('css/mobile-header.css') }}?v=1">
-    <link rel="stylesheet" href="{{ asset('css/search-suggestions.css') }}?v=2">
+    <link rel="stylesheet" href="{{ asset('css/search-suggestions.css') }}?v=3">
 </head>
 <body class="storefront-body">
 <div class="classic-topline"><div class="classic-wrap"><span>Welcome to BEK24Store</span><span>Smart and Reliable technology</span><span><a href="{{ route('shop.contact') }}">Customer support</a><b>·</b><a href="{{ route('login') }}">Admin sign in</a></span></div></div>
@@ -18,8 +18,8 @@
         <div class="classic-search-field">
             <input type="search" name="q" value="{{ request('q') }}" placeholder="Search our collection..." autocomplete="off" role="combobox" aria-autocomplete="list" aria-haspopup="listbox" aria-expanded="false" aria-controls="product-search-suggestions" data-search-input>
             <div class="search-suggestions" id="product-search-suggestions" role="listbox" aria-label="Product suggestions" hidden></div>
+            <button type="submit" aria-label="Search">⌕</button>
         </div>
-        <button type="submit" aria-label="Search">⌕</button>
     </form>
     <a class="classic-contact" href="{{ route('shop.contact') }}"><span>♧</span><span><small>Need a hand?</small><b>Talk to us</b></span></a>
     <a class="classic-whatsapp" target="_blank" rel="noopener" href="https://wa.me/{{ config('shop.whatsapp_number') }}?text={{ urlencode('Hello BEK24Store, I have a question.') }}"><span>◉</span><b>WhatsApp</b></a>
