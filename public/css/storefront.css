@@ -63,3 +63,8 @@ body.storefront-body{font-size:15px;line-height:1.5}.classic-topline{height:32px
 .hero-slide::after{width:116px;height:116px;right:43%;bottom:-78px;border:1px solid rgba(var(--hero-accent-rgb,0,120,253),.18);border-radius:28px;background:linear-gradient(145deg,rgba(255,255,255,.38),rgba(var(--hero-accent-rgb,0,120,253),.1));transform:rotate(34deg)}
 .hero-circle.circle-back{background:rgba(var(--hero-accent-rgb,0,120,253),.11);box-shadow:0 14px 50px rgba(var(--hero-accent-rgb,0,120,253),.12)}
 .hero-circle.circle-front{border-color:rgba(var(--hero-accent-rgb,0,120,253),.24)}
+.hero-slide .classic-hero-copy{position:relative;z-index:4}
+.hero-slide .classic-hero-art{position:relative;z-index:3}
+.hero-slide .hero-circle{z-index:0}
+.hero-slide .classic-hero-art>img{z-index:4;mix-blend-mode:normal;filter:drop-shadow(0 18px 15px rgba(70,35,15,.22))}
+.hero-slide .hero-product-label{z-index:5}
