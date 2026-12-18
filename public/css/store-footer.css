@@ -9,10 +9,12 @@
 .store-footer-links{display:grid;gap:12px;justify-items:start}
 .store-footer-links a{color:#43566e;font-size:13px;font-weight:600;transition:color .18s ease}
 .store-footer-links a:hover{color:#0078fd}
-.store-footer-whatsapp{min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:0 17px;border:1px solid #c9dff7;border-radius:10px;background:#fff;color:#087d4e;font-size:13px;font-weight:700;box-shadow:0 5px 18px #174f8710;transition:transform .18s ease,box-shadow .18s ease}
-.store-footer-whatsapp:hover{transform:translateY(-2px);box-shadow:0 9px 24px #174f8718}
+.store-footer-contact{display:grid;justify-items:start;gap:9px}
+.store-footer-contact>span{color:#62748a;font-size:12px;font-weight:600}
+.store-footer-whatsapp{display:inline-flex;align-items:center;gap:8px;color:#087d4e;font-size:14px;font-weight:700;transition:color .18s ease}
+.store-footer-whatsapp:hover{color:#05643e}
 .store-footer-whatsapp .fa-whatsapp{font-size:21px}
-.store-footer-whatsapp .fa-arrow-up-right-from-square{margin-left:auto;color:#71839a;font-size:11px}
 .store-footer-bottom{min-height:50px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid #dfe8f2;color:#728198;font-size:12px}
-@media(max-width:760px){.store-footer{padding:0 18px}.store-footer-main{grid-template-columns:1fr;gap:22px;padding:27px 0 22px}.store-footer-brand{font-size:23px}.store-footer-brand img{width:42px;height:42px}.store-footer-links{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 18px}.store-footer-whatsapp{width:100%;justify-content:flex-start}.store-footer-bottom{min-height:48px;font-size:11px}}
+@media(max-width:760px){.catalog-section#collection{scroll-margin-top:76px}.store-footer{padding:0 18px}.store-footer-main{grid-template-columns:1fr;gap:22px;padding:27px 0 22px}.store-footer-brand{font-size:23px}.store-footer-brand img{width:42px;height:42px}.store-footer-links{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 18px}.store-footer-contact{gap:6px}.store-footer-bottom{min-height:48px;font-size:11px}}
 @media(max-width:360px){.store-footer{padding:0 13px}.store-footer-bottom{align-items:flex-start;flex-direction:column;justify-content:center;gap:2px;padding:8px 0}}
+.catalog-section#collection{scroll-margin-top:100px}

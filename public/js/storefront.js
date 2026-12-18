@@ -60,13 +60,38 @@
 });
 
 document.querySelectorAll('[data-product-carousel]').forEach((carousel) => {
-    const card = carousel.querySelector('.store-product-card');
-    if (!card) return;
-    const gap = parseFloat(getComputedStyle(carousel).columnGap) || 14;
-    const step = card.getBoundingClientRect().width + gap;
+    const cards = Array.from(carousel.querySelectorAll('.store-product-card'));
+    if (cards.length < 2) return;
     const section = carousel.closest('.catalog-section');
-    section?.querySelector('[data-product-prev]')?.addEventListener('click', () => carousel.scrollBy({ left: -step, behavior: 'smooth' }));
-    section?.querySelector('[data-product-next]')?.addEventListener('click', () => carousel.scrollBy({ left: step, behavior: 'smooth' }));
+    let timer;
+    let resumeTimer;
+    const step = () => cards[0].getBoundingClientRect().width + (parseFloat(getComputedStyle(carousel).columnGap) || 0);
+    const stop = () => window.clearInterval(timer);
+    const start = () => {
+        stop();
+        if (carousel.scrollWidth > carousel.clientWidth + 2 && !document.hidden && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            timer = window.setInterval(() => {
+                const distance = step();
+                const end = carousel.scrollWidth - carousel.clientWidth;
+                carousel.scrollTo({ left: carousel.scrollLeft >= end - distance / 2 ? 0 : carousel.scrollLeft + distance, behavior: 'smooth' });
+            }, 3400);
+        }
+    };
+    const pauseAfterInteraction = () => {
+        stop();
+        window.clearTimeout(resumeTimer);
+        resumeTimer = window.setTimeout(start, 5500);
+    };
+    section?.querySelector('[data-product-prev]')?.addEventListener('click', () => { carousel.scrollBy({ left: -step(), behavior: 'smooth' }); pauseAfterInteraction(); });
+    section?.querySelector('[data-product-next]')?.addEventListener('click', () => { carousel.scrollBy({ left: step(), behavior: 'smooth' }); pauseAfterInteraction(); });
+    carousel.addEventListener('pointerdown', pauseAfterInteraction, { passive: true });
+    carousel.addEventListener('wheel', pauseAfterInteraction, { passive: true });
+    carousel.addEventListener('mouseenter', stop);
+    carousel.addEventListener('mouseleave', start);
+    carousel.addEventListener('focusin', stop);
+    carousel.addEventListener('focusout', (event) => { if (!carousel.contains(event.relatedTarget)) start(); });
+    document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());
+    start();
 });
 
 document.querySelectorAll('[data-picks-carousel]').forEach((carousel) => {

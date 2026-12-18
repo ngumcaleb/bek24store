@@ -12,7 +12,7 @@
     <div class="home-hero-shade"></div>
     <div class="home-hero-content">
         <h1>Smart and reliable</h1>
-        <form class="store-search hero-search" action="{{ route('shop.home') }}" data-product-search data-suggestions-url="{{ route('shop.search.suggestions') }}">
+        <form class="store-search hero-search" action="{{ route('shop.home') }}#collection" data-product-search data-suggestions-url="{{ route('shop.search.suggestions') }}">
             <div class="store-search-field">
                 <input type="search" name="q" value="{{ request('q') }}" placeholder="Search for any product here..." autocomplete="off" role="combobox" aria-autocomplete="list" aria-haspopup="listbox" aria-expanded="false" aria-controls="hero-search-suggestions" data-search-input>
                 <div class="search-suggestions" id="hero-search-suggestions" role="listbox" aria-label="Product suggestions" hidden></div>

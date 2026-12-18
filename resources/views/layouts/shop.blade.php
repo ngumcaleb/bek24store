@@ -18,7 +18,7 @@
     <link rel="stylesheet" href="{{ asset('css/responsive-type.css') }}?v=5">
     <link rel="stylesheet" href="{{ asset('css/sticky-header.css') }}?v=7">
     <link rel="stylesheet" href="{{ asset('css/hero-fonts.css') }}?v=2">
-    <link rel="stylesheet" href="{{ asset('css/store-footer.css') }}?v=1">
+    <link rel="stylesheet" href="{{ asset('css/store-footer.css') }}?v=2">
 </head>
 <body class="storefront-body {{ request()->routeIs('shop.home') ? 'storefront-home' : '' }}">
 <header class="store-header">
@@ -27,7 +27,7 @@
             <img src="{{ asset('images/bek24store-logo.png') }}" alt="">
             <span>Store</span>
         </a>
-        <form class="store-search header-search" action="{{ route('shop.home') }}" data-product-search data-suggestions-url="{{ route('shop.search.suggestions') }}">
+        <form class="store-search header-search" action="{{ route('shop.home') }}#collection" data-product-search data-suggestions-url="{{ route('shop.search.suggestions') }}">
             <div class="store-search-field">
                 <input type="search" name="q" value="{{ request('q') }}" placeholder="Search for any product here..." autocomplete="off" role="combobox" aria-autocomplete="list" aria-haspopup="listbox" aria-expanded="false" aria-controls="header-search-suggestions" data-search-input>
                 <div class="search-suggestions" id="header-search-suggestions" role="listbox" aria-label="Product suggestions" hidden></div>
@@ -76,14 +76,14 @@
             <div class="store-footer-about">
                 <a class="store-footer-brand" href="{{ route('shop.home') }}"><img src="{{ asset('images/bek24store-logo.png') }}" alt=""><span>Store</span></a>
                 <p>Smart and reliable.</p>
-                <small>Good technology, helpful people, and support when you need it.</small>
+                <small>Find what you need, or ask us before you choose.</small>
             </div>
             <nav class="store-footer-links" aria-label="Footer links">
                 <a href="{{ route('shop.home') }}#collection">Shop products</a>
                 <a href="{{ route('shop.contact') }}">Contact us</a>
                 <a href="{{ route('login') }}">Admin sign in</a>
             </nav>
-            <a class="store-footer-whatsapp" href="https://wa.me/{{ config('shop.whatsapp_number') }}?text={{ urlencode('Hello BEK24Store, I have a question.') }}" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span>Chat with our team</span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+            <div class="store-footer-contact"><span>Need a hand?</span><a class="store-footer-whatsapp" href="https://wa.me/{{ config('shop.whatsapp_number') }}?text={{ urlencode('Hello BEK24Store, I have a question.') }}" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Chat with us</a></div>
         </div>
         <div class="store-footer-bottom"><span>© {{ now()->year }} Store</span><span>Smart and reliable, every day.</span></div>
     </div>
@@ -101,7 +101,7 @@
     </section>
 </div>
 
-<script src="{{ asset('js/storefront.js') }}?v=7" defer></script>
+<script src="{{ asset('js/storefront.js') }}?v=8" defer></script>
 <script src="{{ asset('js/product-search.js') }}?v=2" defer></script>
 <script src="{{ asset('js/product-sheet.js') }}?v=4" defer></script>
 </body>
