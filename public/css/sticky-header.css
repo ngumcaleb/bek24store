@@ -5,7 +5,9 @@ body:not(.storefront-home) .store-main{padding-top:90px}
 .storefront-home:has(.home-hero) .store-header{position:fixed;inset:0 0 auto;z-index:70}
 .storefront-home:has(.home-hero) .store-nav{position:fixed;inset:0 0 auto;z-index:65}
 .store-header.is-scrolled{background:#fff;color:#26364a;box-shadow:0 3px 16px rgba(20,42,72,.12)}
-.store-nav.is-scrolled{background:#f8fbff;border-bottom:1px solid #e1eaf4;box-shadow:0 4px 14px rgba(20,42,72,.08)}
+.store-nav.is-scrolled{background:#fff;border-bottom:1px solid #dce5ef;box-shadow:0 4px 14px rgba(20,42,72,.08)}
+.storefront-home:has(.home-hero) .store-header.is-scrolled{background:#fff;color:#26364a;box-shadow:0 3px 16px rgba(20,42,72,.12)}
+.storefront-home:has(.home-hero) .store-nav.is-scrolled{background:#fff;border-bottom:1px solid #dce5ef;box-shadow:0 4px 14px rgba(20,42,72,.08)}
 .store-nav.is-scrolled .store-nav-inner a,.store-nav.is-scrolled .store-nav-contact{color:#26364a}
 .store-nav.is-scrolled .store-nav-inner a:hover,.store-nav.is-scrolled .store-nav-contact:hover{color:#0078fd}
 .store-nav.is-scrolled .store-more-desktop summary{border-color:#d6e1ee;background:#fff;color:#26364a;backdrop-filter:none}
@@ -18,6 +20,7 @@ body:not(.storefront-home) .store-main{padding-top:90px}
 .store-nav-contact{flex:0 0 auto;margin-left:auto;color:#fff;font-size:11px;font-weight:600}
 .store-nav-contact:hover{color:#8ec5ff}
 .storefront-home:has(.home-hero) .store-nav-inner{justify-content:flex-start;padding:0 0 0 190px}
+@media(min-width:761px){.store-nav-inner{overflow:visible}}
 @media(max-width:760px){
     .store-nav{top:94px}
     body:not(.storefront-home) .store-main{padding-top:124px}
