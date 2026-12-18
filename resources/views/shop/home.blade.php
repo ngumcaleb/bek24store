@@ -1,60 +1,66 @@
 @extends('layouts.shop')
 @section('title', 'BEK24Store — Smart and Reliable')
 @section('content')
-<div class="classic-wrap classic-shop-layout">
-    <aside class="classic-sidebar">
-        <div class="side-box category-box"><div class="side-title">SHOP BY CATEGORY</div><a class="side-category {{ !request('category') ? 'is-active' : '' }}" href="{{ route('shop.home') }}#collection"><span>⌂</span> All products <b>{{ $products->total() }}</b></a>@foreach($categories as $category)<a class="side-category {{ request('category') === $category->slug ? 'is-active' : '' }}" href="{{ route('shop.home', ['category' => $category->slug]) }}#collection"><span>{{ $category->icon ?: '›' }}</span>{{ $category->name }}<i>›</i></a>@endforeach<a class="side-category" href="{{ route('shop.contact') }}"><span>✉</span> Contact BEK24Store <i>›</i></a></div>
-        @if($featured->isNotEmpty())<section class="side-box"><div class="side-title">HOT PICKS <span>✦</span></div>@foreach($featured->take(2) as $product)<a class="mini-product" href="{{ route('shop.products.show', $product) }}"><div class="mini-photo">@if($product->image_src)<img src="{{ $product->image_src }}" alt="">@else<span>{{ $product->category?->icon ?? '✳' }}</span>@endif</div><div><b>{{ \Illuminate\Support\Str::limit($product->name, 21) }}</b><span class="stars">★★★★★</span><strong>{{ number_format((float)$product->price, 0) }} {{ config('shop.currency') }}</strong></div></a>@endforeach</section>@endif
-        @if($featured->first())<section class="side-box offer-box"><div class="side-title">SPECIAL OFFER</div><a href="{{ route('shop.products.show', $featured->first()) }}" class="offer-image">@if($featured->first()->image_src)<img src="{{ $featured->first()->image_src }}" alt="{{ $featured->first()->name }}">@else<span>{{ $featured->first()->category?->icon ?? '✳' }}</span>@endif</a><small>BEK24Store pick</small><b>{{ $featured->first()->name }}</b><span class="stars">★★★★★</span><strong>{{ number_format((float)$featured->first()->price, 0) }} {{ config('shop.currency') }}</strong><a class="side-cta" target="_blank" rel="noopener" href="https://wa.me/{{ config('shop.whatsapp_number') }}?text={{ urlencode('Hello BEK24Store, tell me about '.$featured->first()->name.'.') }}">Ask us about it ↗</a></section>@endif
-        <section class="side-box tag-box"><div class="side-title">BROWSE CATEGORIES</div><div class="category-tags">@foreach($categories as $category)<a href="{{ route('shop.home', ['category' => $category->slug]) }}#collection">{{ $category->name }}</a>@endforeach</div></section>
-        <section class="side-box help-box"><div class="side-title">PERSONAL SUPPORT</div><div class="help-portrait">B</div><h3>Here to help.</h3><p>Tell us what you need and we’ll help you choose with confidence.</p><a target="_blank" rel="noopener" href="https://wa.me/{{ config('shop.whatsapp_number') }}?text={{ urlencode('Hello BEK24Store, I need help choosing a product.') }}">Chat on WhatsApp ↗</a></section>
-    </aside>
-
-    <div class="classic-content">
-        <section class="classic-hero" data-hero-carousel aria-roledescription="carousel" aria-label="Featured products">
-            @if($featured->isNotEmpty())
-                @php
-                    $heroThemes = [
-                        ['gradient' => 'linear-gradient(112deg, #a34735 0%, #d56a3b 48%, #f2c675 100%)', 'accent' => '163, 71, 53'],
-                        ['gradient' => 'linear-gradient(112deg, #a94b43 0%, #d8754c 48%, #f0c16e 100%)', 'accent' => '169, 75, 67'],
-                        ['gradient' => 'linear-gradient(112deg, #9f4845 0%, #cf7056 49%, #f1d095 100%)', 'accent' => '159, 72, 69'],
-                        ['gradient' => 'linear-gradient(112deg, #a25236 0%, #d17a48 50%, #edbd6d 100%)', 'accent' => '162, 82, 54'],
-                        ['gradient' => 'linear-gradient(112deg, #984557 0%, #c96652 48%, #e9b968 100%)', 'accent' => '152, 69, 87'],
-                        ['gradient' => 'linear-gradient(112deg, #a94a3c 0%, #d87b3f 48%, #f0cc62 100%)', 'accent' => '169, 74, 60'],
-                    ];
-                    shuffle($heroThemes);
-                @endphp
-                <div class="hero-carousel-track">
-                    @foreach($featured as $index => $slide)
-                        @php($heroTheme = $heroThemes[$index % count($heroThemes)])
-                        <article class="hero-slide {{ $index === 0 ? 'is-active' : '' }}" style="--hero-gradient: {{ $heroTheme['gradient'] }}; --hero-accent-rgb: {{ $heroTheme['accent'] }}" data-hero-slide aria-hidden="{{ $index === 0 ? 'false' : 'true' }}">
-                            <div class="classic-hero-copy"><span class="classic-kicker">{{ strtoupper($slide->category?->name ?? 'BEK24STORE PICK') }} · FEATURED</span><h1>{{ $slide->name }}</h1><p>{{ \Illuminate\Support\Str::limit($slide->description ?: 'A thoughtful tech pick, selected for everyday life.', 105) }}</p><div class="hero-slide-price">{{ number_format((float)$slide->price, 0) }} <small>{{ config('shop.currency') }}</small></div><a class="orange-button" href="{{ route('shop.products.show', $slide) }}">DISCOVER THIS PRODUCT</a></div>
-                            <div class="classic-hero-art"><div class="hero-circle circle-back"></div><div class="hero-circle circle-front"></div>@if($slide->image_src)<img src="{{ $slide->image_src }}" alt="{{ $slide->name }}">@else<div class="hero-placeholder">B<span>24</span></div>@endif<a class="hero-product-label" href="{{ route('shop.products.show', $slide) }}"><small>FEATURED PICK</small><b>{{ $slide->name }}</b><strong>{{ number_format((float)$slide->price, 0) }} {{ config('shop.currency') }}</strong></a></div>
-                        </article>
-                    @endforeach
+<div class="simple-storefront">
+    @if($featured->isNotEmpty() && !request('q') && !request('category'))
+        <section class="simple-hero" data-hero-carousel aria-label="Featured products">
+            <div class="hero-carousel-track">
+                @foreach($featured as $index => $slide)
+                    <article class="simple-hero-slide {{ $index === 0 ? 'is-active' : '' }}" data-hero-slide aria-hidden="{{ $index === 0 ? 'false' : 'true' }}">
+                        <div class="simple-hero-copy">
+                            <span>{{ strtoupper($slide->category?->name ?? 'FEATURED') }} · BEK24STORE PICK</span>
+                            <h1>{{ $slide->name }}</h1>
+                            <p>{{ \Illuminate\Support\Str::limit($slide->description ?: 'Smart and reliable technology for everyday life.', 110) }}</p>
+                            <strong>{{ number_format((float) $slide->price, 0) }} <small>{{ config('shop.currency') }}</small></strong>
+                            <a href="{{ route('shop.products.show', $slide) }}" class="simple-button">View product</a>
+                        </div>
+                        <a class="simple-hero-image" href="{{ route('shop.products.show', $slide) }}" aria-label="View {{ $slide->name }}">
+                            @if($slide->image_src)<img src="{{ $slide->image_src }}" alt="{{ $slide->name }}">@else<span>{{ $slide->category?->icon ?? '✳' }}</span>@endif
+                        </a>
+                    </article>
+                @endforeach
+            </div>
+            @if($featured->count() > 1)
+                <div class="simple-hero-controls">
+                    <button type="button" data-hero-prev aria-label="Previous featured product">‹</button>
+                    <div class="simple-hero-dots">@foreach($featured as $index => $slide)<button type="button" data-hero-dot="{{ $index }}" aria-label="Show featured product {{ $index + 1 }}" aria-selected="{{ $index === 0 ? 'true' : 'false' }}" class="{{ $index === 0 ? 'is-active' : '' }}"></button>@endforeach</div>
+                    <button type="button" data-hero-next aria-label="Next featured product">›</button>
                 </div>
-                @if($featured->count() > 1)<div class="hero-dots" role="tablist" aria-label="Choose a featured product">@foreach($featured as $index => $slide)<button type="button" role="tab" aria-label="Show featured product {{ $index + 1 }}" aria-selected="{{ $index === 0 ? 'true' : 'false' }}" class="{{ $index === 0 ? 'is-active' : '' }}" data-hero-dot="{{ $index }}"></button>@endforeach</div>@endif
-            @else
-                <div class="classic-hero-copy"><span class="classic-kicker">FEATURED COLLECTION</span><h1>Featured products<br><strong>will appear here.</strong></h1><p>Mark products as featured in the admin dashboard to show them in this carousel.</p></div><div class="classic-hero-art"><div class="hero-circle circle-back"></div><div class="hero-circle circle-front"></div><div class="hero-placeholder">B<span>24</span></div></div>
             @endif
-            @if($featured->count() > 1)<button class="hero-arrow hero-prev" type="button" aria-label="Previous featured product" data-hero-prev>‹</button><button class="hero-arrow hero-next" type="button" aria-label="Next featured product" data-hero-next>›</button>@endif
         </section>
+    @endif
 
-        <section class="service-strip"><div><span class="service-symbol">↺</span><p><b>Helpful advice</b><small>Real people, ready to help</small></p></div><div><span class="service-symbol">▣</span><p><b>Carefully selected</b><small>Good products, no guesswork</small></p></div><div><span class="service-symbol">◆</span><p><b>Easy to reach</b><small>Message us when you need us</small></p></div></section>
+    <nav class="simple-categories" aria-label="Shop by category">
+        <a class="{{ !request('category') ? 'is-active' : '' }}" href="{{ route('shop.home') }}#collection">All products</a>
+        @foreach($categories as $category)
+            <a class="{{ request('category') === $category->slug ? 'is-active' : '' }}" href="{{ route('shop.home', ['category' => $category->slug]) }}#collection">{{ $category->name }}</a>
+        @endforeach
+    </nav>
 
-        <section class="classic-section" id="collection"><div class="classic-section-heading"><h2>{{ request('category') ? ($categories->firstWhere('slug', request('category'))?->name ?? 'Products') : (request('q') ? 'Search results' : 'NEW PRODUCTS') }}</h2><a href="{{ route('shop.home') }}#collection">{{ $products->total() }} PRODUCTS <span>›</span></a></div><div class="classic-product-grid">@forelse($products as $product)<article class="classic-product-card"><a href="{{ route('shop.products.show', $product) }}" class="classic-product-image">@if($product->image_src)<img loading="lazy" src="{{ $product->image_src }}" alt="{{ $product->name }}">@else<div class="classic-product-placeholder">{{ $product->category?->icon ?? '✳' }}</div>@endif @if($product->is_featured)<span class="corner-tag">PICK</span>@endif</a><a class="classic-product-title" href="{{ route('shop.products.show', $product) }}">{{ $product->name }}</a><span class="stars">★★★★★</span><div class="classic-product-price">{{ number_format((float)$product->price, 0) }} <small>{{ config('shop.currency') }}</small></div><a class="product-inquiry" target="_blank" rel="noopener" href="https://wa.me/{{ config('shop.whatsapp_number') }}?text={{ urlencode('Hello BEK24Store, I’m interested in '.$product->name.'. Is it available?') }}">Ask on WhatsApp ↗</a></article>@empty<div class="classic-empty"><h3>No products found</h3><p>Try another search or browse the full collection.</p><a href="{{ route('shop.home') }}" class="orange-button">VIEW ALL PRODUCTS</a></div>@endforelse</div>@if($products->hasPages())<div class="classic-pagination">{{ $products->links() }}</div>@endif</section>
+    @if($featured->isNotEmpty() && !request('q') && !request('category'))
+        <section class="simple-section" id="featured">
+            <div class="simple-section-heading"><h2>Featured products</h2><a href="#collection">View all</a></div>
+            <div class="simple-product-grid">
+                @foreach($featured->take(8) as $product)
+                    @include('shop.partials.simple-product-card', ['product' => $product])
+                @endforeach
+            </div>
+        </section>
+    @endif
 
-        @if($featured->first())<section class="wide-promo"><div class="wide-promo-copy"><span>BEK24STORE SPECIAL</span><h2>A little upgrade.<br>A lot more possibility.</h2><p>Take a closer look at one of our current favorites.</p><a class="orange-button" href="{{ route('shop.products.show', $featured->first()) }}">DISCOVER THIS PICK</a></div><div class="wide-promo-image">@if($featured->first()->image_src)<img src="{{ $featured->first()->image_src }}" alt="{{ $featured->first()->name }}">@else<span>{{ $featured->first()->category?->icon ?? '✳' }}</span>@endif</div></section>@endif
-
-        <section class="promo-pair"><a href="{{ route('shop.home') }}#featured" class="promo-tile promo-blue"><div><small>MAKE WORK FLOW</small><b>Smart picks<br>for busy days.</b><span>EXPLORE THE EDIT →</span></div>@if($featured->get(1)?->image_src)<img src="{{ $featured->get(1)->image_src }}" alt="">@else<span class="promo-glyph">⌘</span>@endif</a><a href="{{ route('shop.contact') }}" class="promo-tile promo-gold"><div><small>GOOD CHOICES, MADE SIMPLE</small><b>Find your<br>next favorite.</b><span>WE CAN HELP →</span></div>@if($featured->get(2)?->image_src)<img src="{{ $featured->get(2)->image_src }}" alt="">@else<span class="promo-glyph">✦</span>@endif</a></section>
-
-        @if($featured->isNotEmpty())<section class="classic-section" id="featured"><div class="classic-section-heading"><h2>FEATURED PRODUCTS</h2><a href="{{ route('shop.home') }}#collection">VIEW ALL <span>›</span></a></div><div class="classic-product-grid">@foreach($featured as $product)<article class="classic-product-card"><a href="{{ route('shop.products.show', $product) }}" class="classic-product-image">@if($product->image_src)<img loading="lazy" src="{{ $product->image_src }}" alt="{{ $product->name }}">@else<div class="classic-product-placeholder">{{ $product->category?->icon ?? '✳' }}</div>@endif<span class="corner-tag">FEATURED</span></a><a class="classic-product-title" href="{{ route('shop.products.show', $product) }}">{{ $product->name }}</a><span class="stars">★★★★★</span><div class="classic-product-price">{{ number_format((float)$product->price, 0) }} <small>{{ config('shop.currency') }}</small></div><a class="product-inquiry" target="_blank" rel="noopener" href="https://wa.me/{{ config('shop.whatsapp_number') }}?text={{ urlencode('Hello BEK24Store, I’m interested in '.$product->name.'. Is it available?') }}">Ask on WhatsApp ↗</a></article>@endforeach</div></section>@endif
-
-        <section class="latest-stories"><div class="classic-section-heading"><h2>GOOD TO KNOW</h2><a href="{{ route('shop.contact') }}">ASK OUR TEAM <span>›</span></a></div><div class="story-grid"><article><div class="story-image story-one">✦</div><b>Find the right fit</b><p>Not sure which device suits you? Tell us what matters and we’ll narrow it down.</p><a href="{{ route('shop.contact') }}">Get a recommendation ›</a></article><article><div class="story-image story-two">◉</div><b>Ask before you choose</b><p>Get details on availability, features, and the things that matter to you.</p><a href="{{ route('shop.contact') }}">Talk to BEK24Store ›</a></article></div></section>
-
-        <section class="classic-app-banner"><div class="app-glyph">B<span>24</span></div><div><small>PERSONAL, HELPFUL, EASY</small><h2>Shopping help is just a message away.</h2><p>Ask us about a product or get a recommendation on WhatsApp.</p></div><a class="orange-button" target="_blank" rel="noopener" href="https://wa.me/{{ config('shop.whatsapp_number') }}?text={{ urlencode('Hello BEK24Store, I would like some help.') }}">MESSAGE OUR TEAM</a></section>
-
-        <div class="brand-strip"><b>SMART AND RELIABLE</b><span>SMARTER</span><span>SIMPLER</span><span>THOUGHTFUL</span><span>BEK24STORE</span></div>
-    </div>
+    <section class="simple-section" id="collection">
+        <div class="simple-section-heading">
+            <h2>{{ request('q') ? 'Search results' : (request('category') ? ($categories->firstWhere('slug', request('category'))?->name ?? 'Products') : 'All products') }}</h2>
+            <span>{{ $products->total() }} products</span>
+        </div>
+        <div class="simple-product-grid">
+            @forelse($products as $product)
+                @include('shop.partials.simple-product-card', ['product' => $product])
+            @empty
+                <div class="simple-empty">No products found. Try another search or browse all products.</div>
+            @endforelse
+        </div>
+        @if($products->hasPages())<div class="simple-pagination">{{ $products->links() }}</div>@endif
+    </section>
 </div>
 @endsection
