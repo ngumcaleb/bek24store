@@ -43,11 +43,11 @@ class ShopController extends Controller
     public function index(Request $request)
     {
         $categories = Category::where('is_active', true)->withCount(['products' => fn ($q) => $q->where('is_active', true)])->orderBy('name')->get();
-        $products = Product::with('category')->where('is_active', true)
+        $products = Product::with(['category', 'images'])->where('is_active', true)
             ->when($request->filled('category'), fn ($q) => $q->whereHas('category', fn ($c) => $c->where('slug', $request->category)))
             ->when($request->filled('q'), fn ($q) => $q->where(fn ($s) => $s->where('name', 'like', '%'.$request->q.'%')->orWhere('description', 'like', '%'.$request->q.'%')))
             ->latest()->paginate(12)->withQueryString();
-        $featured = Product::with('category')->where('is_active', true)->where('is_featured', true)->latest('updated_at')->get();
+        $featured = Product::with(['category', 'images'])->where('is_active', true)->where('is_featured', true)->latest('updated_at')->get();
         return view('shop.home', compact('categories', 'products', 'featured'));
     }
 

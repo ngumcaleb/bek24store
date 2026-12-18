@@ -11,6 +11,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" referrerpolicy="no-referrer">
     <link rel="stylesheet" href="{{ asset('css/search-suggestions.css') }}?v=3">
     <link rel="stylesheet" href="{{ asset('css/storefront-reference.css') }}?v=2">
+    <link rel="stylesheet" href="{{ asset('css/product-sheet.css') }}?v=1">
 </head>
 <body class="storefront-body {{ request()->routeIs('shop.home') ? 'storefront-home' : '' }}">
 <header class="store-header">
@@ -60,7 +61,19 @@
     <a class="store-footer-whatsapp" href="https://wa.me/{{ config('shop.whatsapp_number') }}?text={{ urlencode('Hello BEK24Store, I have a question.') }}" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp</a>
 </footer>
 
+<div class="product-sheet-backdrop" data-product-sheet hidden>
+    <section class="product-sheet" role="dialog" aria-modal="true" aria-labelledby="product-sheet-title" tabindex="-1">
+        <div class="product-sheet-handle" aria-hidden="true"></div>
+        <button class="product-sheet-close" type="button" data-product-sheet-close aria-label="Close product details"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+        <div class="product-sheet-content">
+            <div class="product-sheet-gallery"><img data-sheet-image src="" alt=""><div class="product-sheet-thumbnails" data-sheet-thumbnails></div></div>
+            <div class="product-sheet-info"><small data-sheet-category></small><h2 id="product-sheet-title" data-sheet-title></h2><strong class="product-sheet-price"><span data-sheet-price></span> <small data-sheet-currency></small></strong><p class="product-sheet-description" data-sheet-description></p><span class="product-sheet-stock" data-sheet-stock></span><a class="product-sheet-whatsapp" data-sheet-whatsapp target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Ask about this product</a></div>
+        </div>
+    </section>
+</div>
+
 <script src="{{ asset('js/storefront.js') }}?v=4" defer></script>
 <script src="{{ asset('js/product-search.js') }}?v=2" defer></script>
+<script src="{{ asset('js/product-sheet.js') }}?v=1" defer></script>
 </body>
 </html>
