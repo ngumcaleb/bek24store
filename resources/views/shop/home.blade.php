@@ -26,17 +26,24 @@
 
 <div class="catalog-container">
     @if(!request('q') && !request('category') && $featured->isNotEmpty())
-        <section class="featured-showcase" id="featured" aria-labelledby="featured-heading">
-            <div class="featured-showcase-heading">
-                <div><small>BEK24STORE PICKS</small><h2 id="featured-heading">Find your next favorite.</h2><p>Good technology. Helpful people.</p></div>
-                <a href="#collection">View all <span aria-hidden="true">&rarr;</span></a>
-            </div>
-            <div class="featured-showcase-products">
-                @foreach($featured->take(8) as $product)
+        <section class="catalog-section best-sellers" id="featured">
+            <div class="section-heading"><h2>Featured products</h2><a href="#collection">View all</a></div>
+            <div class="best-seller-track" data-product-carousel>
+                @foreach($featured->take(10) as $product)
                     @include('shop.partials.simple-product-card', ['product' => $product])
                 @endforeach
             </div>
+            @if($featured->count() > 3)
+                <div class="carousel-arrows"><button type="button" data-product-prev aria-label="Previous products">&lsaquo;</button><button type="button" data-product-next aria-label="Next products">&rsaquo;</button></div>
+            @endif
         </section>
+
+        @if($featured->get(1)?->image_src)
+            <a class="store-promo" href="{{ route('shop.products.show', $featured->get(1)) }}">
+                <span class="store-promo-copy"><small>BEK24STORE PICKS</small><strong>Find your next favorite.</strong><span>Good technology. Helpful people. <b>&rsaquo;</b></span></span>
+                <img src="{{ $featured->get(1)->image_src }}" alt="{{ $featured->get(1)->name }}" loading="lazy">
+            </a>
+        @endif
     @endif
 
     <section class="catalog-section recommended" id="collection">

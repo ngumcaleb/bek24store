@@ -73,7 +73,7 @@
     </section>
 </div>
 
-<script src="{{ asset('js/storefront.js') }}?v=4" defer></script>
+<script src="{{ asset('js/storefront.js') }}?v=5" defer></script>
 <script src="{{ asset('js/product-search.js') }}?v=2" defer></script>
 <script src="{{ asset('js/product-sheet.js') }}?v=3" defer></script>
 </body>

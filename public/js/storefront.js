@@ -64,7 +64,7 @@ document.querySelectorAll('[data-product-carousel]').forEach((carousel) => {
     if (!card) return;
     const gap = parseFloat(getComputedStyle(carousel).columnGap) || 14;
     const step = card.getBoundingClientRect().width + gap;
-    const section = carousel.closest('.simple-section');
+    const section = carousel.closest('.catalog-section');
     section?.querySelector('[data-product-prev]')?.addEventListener('click', () => carousel.scrollBy({ left: -step, behavior: 'smooth' }));
     section?.querySelector('[data-product-next]')?.addEventListener('click', () => carousel.scrollBy({ left: step, behavior: 'smooth' }));
 });
