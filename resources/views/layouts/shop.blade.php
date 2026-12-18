@@ -18,6 +18,7 @@
     <link rel="stylesheet" href="{{ asset('css/responsive-type.css') }}?v=5">
     <link rel="stylesheet" href="{{ asset('css/sticky-header.css') }}?v=7">
     <link rel="stylesheet" href="{{ asset('css/hero-fonts.css') }}?v=1">
+    <link rel="stylesheet" href="{{ asset('css/store-footer.css') }}?v=1">
 </head>
 <body class="storefront-body {{ request()->routeIs('shop.home') ? 'storefront-home' : '' }}">
 <header class="store-header">
@@ -70,11 +71,22 @@
 <main class="store-main">@yield('content')</main>
 
 <footer class="store-footer">
-    <a class="store-footer-brand" href="{{ route('shop.home') }}">BEK24Store</a>
-    <span>Smart and reliable.</span>
-    <a href="{{ route('shop.contact') }}">Contact</a>
-    <a href="{{ route('login') }}">Admin sign in</a>
-    <a class="store-footer-whatsapp" href="https://wa.me/{{ config('shop.whatsapp_number') }}?text={{ urlencode('Hello BEK24Store, I have a question.') }}" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp</a>
+    <div class="store-footer-inner">
+        <div class="store-footer-main">
+            <div class="store-footer-about">
+                <a class="store-footer-brand" href="{{ route('shop.home') }}"><img src="{{ asset('images/bek24store-logo.png') }}" alt=""><span>Store</span></a>
+                <p>Smart and reliable.</p>
+                <small>Good technology, helpful people, and support when you need it.</small>
+            </div>
+            <nav class="store-footer-links" aria-label="Footer links">
+                <a href="{{ route('shop.home') }}#collection">Shop products</a>
+                <a href="{{ route('shop.contact') }}">Contact us</a>
+                <a href="{{ route('login') }}">Admin sign in</a>
+            </nav>
+            <a class="store-footer-whatsapp" href="https://wa.me/{{ config('shop.whatsapp_number') }}?text={{ urlencode('Hello BEK24Store, I have a question.') }}" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span>Chat with our team</span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+        </div>
+        <div class="store-footer-bottom"><span>© {{ now()->year }} Store</span><span>Smart and reliable, every day.</span></div>
+    </div>
 </footer>
 
 <div class="product-sheet-backdrop" data-product-sheet hidden>
