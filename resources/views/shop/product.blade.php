@@ -41,6 +41,6 @@ document.querySelectorAll('[data-gallery-src]').forEach((thumbnail) => {
 });
 </script>
 <style>
-.detail-gallery{min-width:0}.detail-image-thumbnails{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.detail-image-thumbnails button{width:66px;height:66px;padding:4px;border:1px solid #e2e7e6;border-radius:5px;background:#fff;cursor:pointer}.detail-image-thumbnails button.is-active{border-color:#f0a000;box-shadow:0 0 0 1px #f0a000}.detail-image-thumbnails img{width:100%;height:100%;object-fit:contain}.product-detail:has(.detail-image-thumbnails){align-items:start}@media(max-width:760px){.detail-image-thumbnails{gap:7px;margin-top:8px}.detail-image-thumbnails button{width:54px;height:54px}}
+.detail-gallery{min-width:0}.detail-image-thumbnails{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.detail-image-thumbnails button{width:66px;height:66px;padding:4px;border:1px solid #e2e7e6;border-radius:5px;background:#fff;cursor:pointer}.detail-image-thumbnails button.is-active{border-color:#0078fd;box-shadow:0 0 0 1px #0078fd}.detail-image-thumbnails img{width:100%;height:100%;object-fit:contain}.product-detail:has(.detail-image-thumbnails){align-items:start}@media(max-width:760px){.detail-image-thumbnails{gap:7px;margin-top:8px}.detail-image-thumbnails button{width:54px;height:54px}}
 </style>
 @endsection

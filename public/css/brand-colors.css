@@ -1,0 +1,11 @@
+:root{--bek-blue:#0078fd;--bek-blue-dark:#0065d6;--bek-blue-deep:#073b83;--bek-blue-pale:#b9dcff}
+.store-logo{color:var(--bek-blue)}
+.store-search-field>button{background:var(--bek-blue)}
+.store-search-field>button:hover{background:var(--bek-blue-dark)}
+.store-nav-inner a:hover{color:#8ec5ff}
+.section-heading>a{color:var(--bek-blue)}
+.store-promo{background-color:var(--bek-blue);background-image:radial-gradient(ellipse at 78% 52%,rgba(255,255,255,.3),transparent 42%),linear-gradient(112deg,#063b91 0%,#0078fd 54%,#55a8ff 100%)}
+.store-promo-copy small{color:#d8ebff}
+.detail-image-thumbnails button.is-active{border-color:var(--bek-blue);box-shadow:0 0 0 1px var(--bek-blue)}
+.product-sheet-thumbnails button.is-active{border-color:var(--bek-blue)}
+.product-sheet-related-card:hover{border-color:var(--bek-blue)}
