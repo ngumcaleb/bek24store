@@ -6,17 +6,23 @@
         <section class="simple-hero" data-hero-carousel aria-label="Featured products">
             <div class="hero-carousel-track">
                 @foreach($featured as $index => $slide)
-                    <article class="simple-hero-slide {{ $index === 0 ? 'is-active' : '' }}" data-hero-slide aria-hidden="{{ $index === 0 ? 'false' : 'true' }}">
-                        <div class="simple-hero-copy">
-                            <span>{{ strtoupper($slide->category?->name ?? 'FEATURED') }} · BEK24STORE PICK</span>
-                            <h1>{{ $slide->name }}</h1>
-                            <p>{{ \Illuminate\Support\Str::limit($slide->description ?: 'Smart and reliable technology for everyday life.', 110) }}</p>
-                            <strong>{{ number_format((float) $slide->price, 0) }} <small>{{ config('shop.currency') }}</small></strong>
-                            <a href="{{ route('shop.products.show', $slide) }}" class="simple-button">View product</a>
-                        </div>
+                    <article class="simple-hero-slide {{ $index === 0 ? 'is-active' : '' }}" style="--hero-product-image: url('{{ $slide->image_src }}')" data-hero-slide aria-hidden="{{ $index === 0 ? 'false' : 'true' }}">
                         <a class="simple-hero-image" href="{{ route('shop.products.show', $slide) }}" aria-label="View {{ $slide->name }}">
                             @if($slide->image_src)<img src="{{ $slide->image_src }}" alt="{{ $slide->name }}">@else<span>{{ $slide->category?->icon ?? '✳' }}</span>@endif
                         </a>
+                        <div class="simple-hero-copy">
+                            <span>BEK24STORE · {{ strtoupper($slide->category?->name ?? 'FEATURED PICK') }}</span>
+                            <h1>{{ $slide->name }}</h1>
+                            <p>{{ \Illuminate\Support\Str::limit($slide->description ?: 'Smart and reliable technology for everyday life.', 100) }}</p>
+                            <form class="simple-hero-search" action="{{ route('shop.home') }}" data-product-search data-suggestions-url="{{ route('shop.search.suggestions') }}">
+                                <div class="classic-search-field">
+                                    <input type="search" name="q" placeholder="Search for a product..." autocomplete="off" role="combobox" aria-autocomplete="list" aria-haspopup="listbox" aria-expanded="false" aria-controls="hero-product-search-suggestions" data-search-input>
+                                    <div class="search-suggestions" id="hero-product-search-suggestions-{{ $index }}" role="listbox" aria-label="Product suggestions" hidden></div>
+                                    <button type="submit" aria-label="Search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></button>
+                                </div>
+                            </form>
+                            <a class="simple-featured-link" href="{{ route('shop.products.show', $slide) }}">View featured product <span>›</span></a>
+                        </div>
                     </article>
                 @endforeach
             </div>
@@ -30,16 +36,9 @@
         </section>
     @endif
 
-    <nav class="simple-categories" aria-label="Shop by category">
-        <a class="{{ !request('category') ? 'is-active' : '' }}" href="{{ route('shop.home') }}#collection">All products</a>
-        @foreach($categories as $category)
-            <a class="{{ request('category') === $category->slug ? 'is-active' : '' }}" href="{{ route('shop.home', ['category' => $category->slug]) }}#collection">{{ $category->name }}</a>
-        @endforeach
-    </nav>
-
     @if($featured->isNotEmpty() && !request('q') && !request('category'))
         <section class="simple-section" id="featured">
-            <div class="simple-section-heading"><h2>Featured products</h2><a href="#collection">View all</a></div>
+            <div class="simple-section-heading"><h2>Best Seller</h2><a href="#collection">View all</a></div>
             <div class="simple-product-grid">
                 @foreach($featured->take(8) as $product)
                     @include('shop.partials.simple-product-card', ['product' => $product])
@@ -50,7 +49,7 @@
 
     <section class="simple-section" id="collection">
         <div class="simple-section-heading">
-            <h2>{{ request('q') ? 'Search results' : (request('category') ? ($categories->firstWhere('slug', request('category'))?->name ?? 'Products') : 'All products') }}</h2>
+            <h2>{{ request('q') ? 'Search results' : (request('category') ? ($categories->firstWhere('slug', request('category'))?->name ?? 'Products') : 'Recommended Products') }}</h2>
             <span>{{ $products->total() }} products</span>
         </div>
         <div class="simple-product-grid">

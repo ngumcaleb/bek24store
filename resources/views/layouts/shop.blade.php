@@ -5,12 +5,12 @@
     <title>@yield('title', 'BEK24Store — Smart and Reliable')</title>
     <meta name="description" content="BEK24Store — Smart and Reliable technology, with personal help choosing your next device.">
     <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" referrerpolicy="no-referrer">
     <link rel="stylesheet" href="{{ asset('css/storefront.css') }}?v=30">
     <link rel="stylesheet" href="{{ asset('css/mobile-header.css') }}?v=2">
     <link rel="stylesheet" href="{{ asset('css/search-suggestions.css') }}?v=3">
-    <link rel="stylesheet" href="{{ asset('css/simple-storefront.css') }}?v=1">
+    <link rel="stylesheet" href="{{ asset('css/simple-storefront.css') }}?v=2">
     <style>
         .classic-search-field{display:flex!important;flex:1 1 0%;width:100%;min-width:0;position:relative}
         .classic-search-field>input{flex:1 1 0%;width:100%;min-width:0}
@@ -22,7 +22,7 @@
         @media(max-width:620px){.classic-search-field>button{flex-basis:40px}}
     </style>
 </head>
-<body class="storefront-body">
+<body class="storefront-body {{ request()->routeIs('shop.home') ? 'storefront-home' : '' }}">
 <div class="classic-topline"><div class="classic-wrap"><span>Welcome to BEK24Store</span><span>Smart and Reliable technology</span><span><a href="{{ route('shop.contact') }}">Customer support</a><b>·</b><a href="{{ route('login') }}">Admin sign in</a></span></div></div>
 <header class="classic-header"><div class="classic-wrap classic-head-inner">
     <a class="classic-logo" href="{{ route('shop.home') }}"><img class="classic-logo-image" src="{{ asset('images/bek24store-logo.png') }}" alt=""><span>BEK24Store</span></a>

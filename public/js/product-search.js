@@ -1,9 +1,8 @@
 (() => {
-    const form = document.querySelector('[data-product-search]');
-    if (!form) return;
+    document.querySelectorAll('[data-product-search]').forEach((form, formIndex) => {
 
     const input = form.querySelector('[data-search-input]');
-    const list = form.querySelector('#product-search-suggestions');
+    const list = form.querySelector('.search-suggestions');
     const endpoint = form.dataset.suggestionsUrl;
     let debounceTimer;
     let requestController;
@@ -42,7 +41,7 @@
         products.forEach((product, index) => {
             const option = document.createElement('a');
             option.className = 'search-suggestion';
-            option.id = `product-suggestion-${index}`;
+            option.id = `product-suggestion-${formIndex}-${index}`;
             option.href = product.url;
             option.setAttribute('role', 'option');
             option.setAttribute('aria-selected', 'false');
@@ -162,5 +161,6 @@
 
     document.addEventListener('keydown', (event) => {
         if (event.key === 'Escape') closeSuggestions();
+    });
     });
 })();
