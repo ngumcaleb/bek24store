@@ -6,6 +6,9 @@
     <title>@yield('title', 'BEK24Store — Smart and reliable')</title>
     <meta name="description" content="BEK24Store — Smart and reliable technology for everyday life.">
     <link rel="preconnect" href="https://bluntgadgets.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Paytone+One&family=Unbounded:wght@200..900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" referrerpolicy="no-referrer">
     <link rel="stylesheet" href="{{ asset('css/search-suggestions.css') }}?v=3">
     <link rel="stylesheet" href="{{ asset('css/storefront-reference.css') }}?v=2">
@@ -14,6 +17,7 @@
     <link rel="stylesheet" href="{{ asset('css/brand-colors.css') }}?v=3">
     <link rel="stylesheet" href="{{ asset('css/responsive-type.css') }}?v=4">
     <link rel="stylesheet" href="{{ asset('css/sticky-header.css') }}?v=2">
+    <link rel="stylesheet" href="{{ asset('css/hero-fonts.css') }}?v=1">
 </head>
 <body class="storefront-body {{ request()->routeIs('shop.home') ? 'storefront-home' : '' }}">
 <header class="store-header">
