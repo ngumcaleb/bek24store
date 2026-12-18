@@ -9,7 +9,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" referrerpolicy="no-referrer">
     <link rel="stylesheet" href="{{ asset('css/search-suggestions.css') }}?v=3">
     <link rel="stylesheet" href="{{ asset('css/storefront-reference.css') }}?v=2">
-    <link rel="stylesheet" href="{{ asset('css/product-sheet.css') }}?v=1">
+    <link rel="stylesheet" href="{{ asset('css/product-sheet.css') }}?v=2">
     <link rel="stylesheet" href="{{ asset('css/reference-fonts.css') }}?v=1">
 </head>
 <body class="storefront-body {{ request()->routeIs('shop.home') ? 'storefront-home' : '' }}">
@@ -73,6 +73,6 @@
 
 <script src="{{ asset('js/storefront.js') }}?v=4" defer></script>
 <script src="{{ asset('js/product-search.js') }}?v=2" defer></script>
-<script src="{{ asset('js/product-sheet.js') }}?v=1" defer></script>
+<script src="{{ asset('js/product-sheet.js') }}?v=2" defer></script>
 </body>
 </html>

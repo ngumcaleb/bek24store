@@ -55,7 +55,7 @@
 
     document.addEventListener('click', (event) => {
         const link = event.target.closest('.store-product-card a');
-        if (!link || !window.matchMedia('(max-width: 760px)').matches) return;
+        if (!link) return;
         const card = link.closest('[data-product-modal]');
         if (!card) return;
         event.preventDefault();
