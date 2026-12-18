@@ -16,7 +16,7 @@
     <link rel="stylesheet" href="{{ asset('css/reference-fonts.css') }}?v=1">
     <link rel="stylesheet" href="{{ asset('css/brand-colors.css') }}?v=3">
     <link rel="stylesheet" href="{{ asset('css/responsive-type.css') }}?v=4">
-    <link rel="stylesheet" href="{{ asset('css/sticky-header.css') }}?v=3">
+    <link rel="stylesheet" href="{{ asset('css/sticky-header.css') }}?v=4">
     <link rel="stylesheet" href="{{ asset('css/hero-fonts.css') }}?v=1">
 </head>
 <body class="storefront-body {{ request()->routeIs('shop.home') ? 'storefront-home' : '' }}">
