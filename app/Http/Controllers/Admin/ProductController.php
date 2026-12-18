@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Category;
 use App\Models\Product;
+use App\Support\StorefrontCache;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
@@ -25,6 +26,8 @@ class ProductController extends Controller
         $paths = $product->images()->pluck('image_path')->push($product->image_path)->filter()->all();
         if ($paths) Storage::disk('r2')->delete($paths);
         $product->delete();
+        StorefrontCache::forgetProducts();
+        StorefrontCache::forgetCategories();
         return to_route('admin.products.index')->with('success', 'Product removed.');
     }
     private function save(Request $request, Product $product)
@@ -75,6 +78,9 @@ class ProductController extends Controller
                 $product->images()->create(['image_path' => $path, 'sort_order' => (int) $product->images()->max('sort_order') + 1]);
             }
         }
+
+        StorefrontCache::forgetProducts();
+        StorefrontCache::forgetCategories();
 
         return to_route('admin.products.index')->with('success', 'Product saved.');
     }

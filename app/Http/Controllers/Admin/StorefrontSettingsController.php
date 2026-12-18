@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\StoreSetting;
+use App\Support\StorefrontCache;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
@@ -33,6 +34,7 @@ class StorefrontSettingsController extends Controller
             }
 
             $setting?->delete();
+            StorefrontCache::forgetHeroBackground();
 
             return to_route('admin.storefront.edit')->with('success', 'The hero will use the featured product image again.');
         }
@@ -48,6 +50,7 @@ class StorefrontSettingsController extends Controller
                 ['key' => 'hero_background'],
                 ['value' => $path],
             );
+            StorefrontCache::forgetHeroBackground();
 
             if ($oldPath && $oldPath !== $path) {
                 Storage::disk('r2')->delete($oldPath);

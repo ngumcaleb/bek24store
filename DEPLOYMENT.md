@@ -22,6 +22,13 @@ Point the web server document root at this project's `public` directory. Keep `.
 
 The R2 bucket and public URL must match. Product uploads go directly to R2, and the storefront loads the images from `R2_PUBLIC_URL`.
 
+## Security and capacity
+
+- Keep `APP_DEBUG=false`, use HTTPS, set a unique long `APP_KEY` and administrator password, and keep `.env` outside the public document root. `SESSION_SECURE_COOKIE=true`, HTTP-only cookies, SameSite=Lax, CSRF protection, login throttling, API throttling, and security response headers are configured for production.
+- If requests pass through a reverse proxy, set `TRUSTED_PROXIES` to its exact IP addresses/CIDRs so Laravel sees each visitor's real IP for throttling and HTTPS detection. Do not trust `*` unless the origin is network-restricted to that proxy.
+- For higher traffic, use Redis for `CACHE_STORE` and `SESSION_DRIVER` where the host supports it. Database-backed cache and sessions add load to MySQL. Keep PHP OPcache enabled, run `php artisan optimize` on releases, and let Cloudflare/CDN serve static assets and public R2 images.
+- A 1,000+ concurrent-user target cannot be guaranteed by application code alone. It depends on PHP-FPM worker capacity, CPU/RAM, MySQL connection limits and query latency, Redis, and CDN configuration. Shared cPanel plans commonly impose limits that the application cannot override. Validate the target on a production-like staging host with a gradual load test (including search, product pages, related products, and admin writes), then size workers and database connections to the measured host capacity.
+
 ## Updates
 
 Deploy the new code and `public/build` assets, run `composer install --no-dev --prefer-dist --optimize-autoloader --no-interaction`, then run `php artisan migrate --force` and `php artisan optimize`. Restart long-running PHP or queue processes after releases. The current storefront does not require a queue worker for its normal requests.

@@ -76,6 +76,7 @@ document.querySelectorAll('[data-picks-carousel]').forEach((carousel) => {
 
     let activeIndex = 0;
     let timer;
+    let swipeStartX = null;
     const show = (index) => {
         activeIndex = (index + slides.length) % slides.length;
         slides.forEach((slide, i) => {
@@ -91,6 +92,18 @@ document.querySelectorAll('[data-picks-carousel]').forEach((carousel) => {
     carousel.querySelector('[data-promo-prev]')?.addEventListener('click', () => { show(activeIndex - 1); start(); });
     carousel.querySelector('[data-promo-next]')?.addEventListener('click', () => { show(activeIndex + 1); start(); });
     dots.forEach((dot) => dot.addEventListener('click', () => { show(Number(dot.dataset.promoDot)); start(); }));
+    carousel.addEventListener('pointerdown', (event) => {
+        if (event.pointerType === 'touch') swipeStartX = event.clientX;
+    }, { passive: true });
+    carousel.addEventListener('pointerup', (event) => {
+        if (swipeStartX === null) return;
+        const distance = event.clientX - swipeStartX;
+        swipeStartX = null;
+        if (Math.abs(distance) < 45) return;
+        show(activeIndex + (distance < 0 ? 1 : -1));
+        start();
+    }, { passive: true });
+    carousel.addEventListener('pointercancel', () => { swipeStartX = null; }, { passive: true });
     carousel.addEventListener('mouseenter', stop);
     carousel.addEventListener('mouseleave', start);
     carousel.addEventListener('focusin', stop);

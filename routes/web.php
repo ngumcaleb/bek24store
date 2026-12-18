@@ -9,14 +9,14 @@ use App\Http\Controllers\ShopController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [ShopController::class, 'index'])->name('shop.home');
-Route::get('/search/suggestions', [ShopController::class, 'suggestions'])->name('shop.search.suggestions');
-Route::get('/products/{product:slug}/related', [ShopController::class, 'related'])->name('shop.products.related');
+Route::get('/search/suggestions', [ShopController::class, 'suggestions'])->middleware('throttle:storefront-suggestions')->name('shop.search.suggestions');
+Route::get('/products/{product:slug}/related', [ShopController::class, 'related'])->middleware('throttle:storefront-related')->name('shop.products.related');
 Route::get('/products/{product:slug}', [ShopController::class, 'show'])->name('shop.products.show');
 Route::get('/contact', [ShopController::class, 'contact'])->name('shop.contact');
 
 Route::middleware('guest')->group(function () {
     Route::get('/admin/login', [LoginController::class, 'create'])->name('login');
-    Route::post('/admin/login', [LoginController::class, 'store'])->name('login.store');
+    Route::post('/admin/login', [LoginController::class, 'store'])->middleware('throttle:admin-login')->name('login.store');
 });
 Route::post('/admin/logout', [LoginController::class, 'destroy'])->middleware('auth')->name('logout');
 

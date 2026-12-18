@@ -14,7 +14,7 @@
     <link rel="stylesheet" href="{{ asset('css/storefront-reference.css') }}?v=2">
     <link rel="stylesheet" href="{{ asset('css/product-sheet.css') }}?v=5">
     <link rel="stylesheet" href="{{ asset('css/reference-fonts.css') }}?v=1">
-    <link rel="stylesheet" href="{{ asset('css/brand-colors.css') }}?v=6">
+    <link rel="stylesheet" href="{{ asset('css/brand-colors.css') }}?v=7">
     <link rel="stylesheet" href="{{ asset('css/responsive-type.css') }}?v=5">
     <link rel="stylesheet" href="{{ asset('css/sticky-header.css') }}?v=7">
     <link rel="stylesheet" href="{{ asset('css/hero-fonts.css') }}?v=1">
@@ -24,7 +24,7 @@
     <div class="store-header-inner">
         <a class="store-logo" href="{{ route('shop.home') }}">
             <img src="{{ asset('images/bek24store-logo.png') }}" alt="">
-            <span>BEK24Store</span>
+            <span>Store</span>
         </a>
         <form class="store-search header-search" action="{{ route('shop.home') }}" data-product-search data-suggestions-url="{{ route('shop.search.suggestions') }}">
             <div class="store-search-field">

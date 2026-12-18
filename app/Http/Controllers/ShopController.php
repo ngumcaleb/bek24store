@@ -5,7 +5,9 @@ namespace App\Http\Controllers;
 use App\Models\Category;
 use App\Models\Product;
 use App\Models\StoreSetting;
+use App\Support\StorefrontCache;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Storage;
 
 class ShopController extends Controller
@@ -44,14 +46,25 @@ class ShopController extends Controller
 
     public function index(Request $request)
     {
-        $categories = Category::where('is_active', true)->withCount(['products' => fn ($q) => $q->where('is_active', true)])->orderBy('name')->get();
+        $query = $request->query('q');
+        $search = is_string($query) ? mb_substr(trim($query), 0, 80) : '';
+        $categoryQuery = $request->query('category');
+        $categorySlug = is_string($categoryQuery) ? mb_substr(trim($categoryQuery), 0, 100) : '';
+        $request->query->set('q', $search);
+        $request->query->set('category', $categorySlug);
+
+        $categories = Cache::remember(StorefrontCache::ACTIVE_CATEGORIES, 300, fn () => Category::where('is_active', true)->withCount(['products' => fn ($q) => $q->where('is_active', true)])->orderBy('name')->get());
         $products = Product::with(['category', 'images'])->where('is_active', true)
-            ->when($request->filled('category'), fn ($q) => $q->whereHas('category', fn ($c) => $c->where('slug', $request->category)))
-            ->when($request->filled('q'), fn ($q) => $q->where(fn ($s) => $s->where('name', 'like', '%'.$request->q.'%')->orWhere('description', 'like', '%'.$request->q.'%')))
+            ->when($categorySlug !== '', fn ($q) => $q->whereHas('category', fn ($c) => $c->where('slug', $categorySlug)))
+            ->when($search !== '', fn ($q) => $q->where(fn ($s) => $s->where('name', 'like', '%'.$search.'%')->orWhere('description', 'like', '%'.$search.'%')))
             ->latest()->paginate(12)->withQueryString();
-        $featured = Product::with(['category', 'images'])->where('is_active', true)->where('is_featured', true)->latest('updated_at')->get();
-        $heroBackgroundPath = StoreSetting::query()->whereKey('hero_background')->value('value');
-        $heroBackgroundImage = $heroBackgroundPath ? Storage::disk('r2')->url($heroBackgroundPath) : null;
+        $featured = Cache::remember(StorefrontCache::FEATURED_PRODUCTS, 60, fn () => Product::with(['category', 'images'])->where('is_active', true)->where('is_featured', true)->latest('updated_at')->get());
+        $heroBackgroundImage = Cache::remember(StorefrontCache::HERO_BACKGROUND, 300, function () {
+            $path = StoreSetting::query()->whereKey('hero_background')->value('value');
+
+            return $path ? Storage::disk('r2')->url($path) : '';
+        });
+        $heroBackgroundImage = $heroBackgroundImage ?: null;
         return view('shop.home', compact('categories', 'products', 'featured', 'heroBackgroundImage'));
     }
 
@@ -71,7 +84,7 @@ class ShopController extends Controller
             return response()->json([]);
         }
 
-        $related = Product::with(['category', 'images'])
+        $related = Cache::remember('storefront:related-products:'.$product->id, 60, fn () => Product::with(['category', 'images'])
             ->where('is_active', true)
             ->where('category_id', $product->category_id)
             ->whereKeyNot($product->id)
@@ -89,7 +102,7 @@ class ShopController extends Controller
                 'images' => $item->images->map(fn ($image) => $image->image_src)->filter()->prepend($item->image_src)->filter()->unique(fn ($image) => $image)->values(),
                 'related_url' => route('shop.products.related', $item),
                 'whatsapp' => 'https://wa.me/'.config('shop.whatsapp_number').'?text='.urlencode('Hello BEK24Store, I am interested in '.$item->name.'. Is it available?'),
-            ]);
+            ]));
 
         return response()->json($related);
     }

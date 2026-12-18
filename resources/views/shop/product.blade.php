@@ -29,7 +29,7 @@
     </div>
     @if($related->isNotEmpty())<section class="related-products"><div class="section-heading"><div><span class="eyebrow">YOU MAY ALSO LIKE</span><h2>More good <em>finds</em></h2></div><a class="text-link" href="{{ route('shop.home') }}">Shop all <span>→</span></a></div><div class="product-grid">@foreach($related as $product)@include('shop.partials.product-card', ['product' => $product])@endforeach</div></section>@endif
 </div>
-<script>
+<script nonce="{{ request()->attributes->get('csp_nonce') }}">
 document.querySelectorAll('[data-gallery-src]').forEach((thumbnail) => {
     thumbnail.addEventListener('click', () => {
         const main = document.querySelector('[data-gallery-main]');
