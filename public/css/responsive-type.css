@@ -1,0 +1,45 @@
+@media(max-width:760px){
+    body{font-size:15px;line-height:1.5}
+    .home-hero-content h1{font-size:clamp(27px,7.5vw,36px);line-height:1.12;letter-spacing:-.5px}
+    .hero-search input,.header-search input{font-size:14px}
+    .section-heading{min-height:28px;margin-bottom:9px}
+    .section-heading h2{font-size:16px}
+    .section-heading>a,.section-heading>span{font-size:12px}
+    .best-seller-track{gap:9px}
+    .best-seller-track .store-product-card{flex-basis:calc((100% - 9px)/2)}
+    .store-product-photo{height:clamp(120px,42vw,180px);border-radius:7px}
+    .store-product-photo img{padding:6px}
+    .product-badge{top:6px;left:6px;max-width:calc(100% - 12px);padding:4px 6px;font-size:9px}
+    .store-product-info{gap:3px;padding:6px 2px 3px}
+    .store-product-info>small{font-size:10px}
+    .store-product-name{min-height:34px;font-size:13px;line-height:1.35}
+    .store-product-info>strong{font-size:13px}
+    .store-product-info>strong small{font-size:11px}
+    .store-product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 9px}
+    .store-product-grid .store-product-photo{height:clamp(135px,46vw,200px)}
+    .store-promo{height:112px;margin:16px auto;padding:12px 14px}
+    .store-promo-copy{max-width:60%;gap:4px}
+    .store-promo-copy small{font-size:10px}
+    .store-promo-copy strong{font-size:16px}
+    .store-promo-copy>span{font-size:12px}
+    .store-promo-copy>span b{font-size:17px}
+    .catalog-page-title h1{font-size:22px}
+    .store-footer{gap:12px 18px;padding:20px 12px;font-size:12px}
+    .store-footer-brand{font-size:16px}
+    .product-sheet-info>small{font-size:12px}
+    .product-sheet-info h2{font-size:20px}
+    .product-sheet-price{font-size:18px}
+    .product-sheet-price small,.product-sheet-description{font-size:14px}
+    .product-sheet-stock{font-size:13px}
+    .product-sheet-whatsapp{font-size:14px}
+    .product-sheet-related h3{font-size:16px}
+    .product-sheet-related-card strong{font-size:12px}
+    .product-sheet-related-card small{font-size:11px}
+}
+@media(max-width:380px){
+    .catalog-container{width:calc(100% - 16px)}
+    .store-product-grid{gap:12px 7px}
+    .store-product-name{font-size:12px}
+    .store-product-info>strong{font-size:12px}
+    .store-promo-copy strong{font-size:14px}
+}
