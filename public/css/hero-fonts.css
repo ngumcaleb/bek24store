@@ -1,4 +1,4 @@
 .home-hero-content h1{font-family:'Paytone One',sans-serif;font-weight:400;letter-spacing:0}
 .home-hero .hero-search,.home-hero .hero-search input{font-family:'Unbounded',sans-serif}
 .home-hero .hero-search input{font-size:12px;font-weight:400}
-@media(max-width:760px){.home-hero-content h1{font-size:clamp(22px,6.8vw,30px);letter-spacing:-.3px}.home-hero .hero-search input{font-size:clamp(9px,2.9vw,11px)}}
+@media(max-width:760px){.home-hero-content h1{font-size:clamp(28px,8.2vw,38px);line-height:1.08;letter-spacing:-.3px}.home-hero .hero-search input{font-size:clamp(9px,2.9vw,11px)}}
