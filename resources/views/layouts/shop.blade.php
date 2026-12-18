@@ -5,13 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title', 'BEK24Store — Smart and reliable')</title>
     <meta name="description" content="BEK24Store — Smart and reliable technology for everyday life.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://bluntgadgets.com" crossorigin>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" referrerpolicy="no-referrer">
     <link rel="stylesheet" href="{{ asset('css/search-suggestions.css') }}?v=3">
     <link rel="stylesheet" href="{{ asset('css/storefront-reference.css') }}?v=2">
     <link rel="stylesheet" href="{{ asset('css/product-sheet.css') }}?v=1">
+    <link rel="stylesheet" href="{{ asset('css/reference-fonts.css') }}?v=1">
 </head>
 <body class="storefront-body {{ request()->routeIs('shop.home') ? 'storefront-home' : '' }}">
 <header class="store-header">

@@ -1,0 +1,11 @@
+/* Font families identified in the supplied reference page source. */
+@font-face{font-family:'Clash Display';src:url('https://bluntgadgets.com/_next/static/media/ClashDisplay_Regular-s.p.e82f6b36.ttf') format('truetype');font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:'Clash Display';src:url('https://bluntgadgets.com/_next/static/media/ClashDisplay_Medium-s.p.14c019a0.ttf') format('truetype');font-style:normal;font-weight:500;font-display:swap}
+@font-face{font-family:'Clash Display';src:url('https://bluntgadgets.com/_next/static/media/ClashDisplay_Semibold-s.p.c5d4e33f.ttf') format('truetype');font-style:normal;font-weight:600;font-display:swap}
+@font-face{font-family:'Clash Display';src:url('https://bluntgadgets.com/_next/static/media/ClashDisplay_Bold-s.p.9fb4cadd.ttf') format('truetype');font-style:normal;font-weight:700 900;font-display:swap}
+@font-face{font-family:'Avenir LT Std';src:url('https://bluntgadgets.com/_next/static/media/AvenirLTStd_Light-s.p.f293ac71.otf') format('opentype');font-style:normal;font-weight:300;font-display:swap}
+@font-face{font-family:'Avenir LT Std';src:url('https://bluntgadgets.com/_next/static/media/AvenirLTStd_Medium-s.p.d8aad6d4.otf') format('opentype');font-style:normal;font-weight:400 500;font-display:swap}
+@font-face{font-family:'Avenir LT Std';src:url('https://bluntgadgets.com/_next/static/media/AvenirLTStd_Heavy-s.p.c42189db.otf') format('opentype');font-style:normal;font-weight:600 800;font-display:swap}
+@font-face{font-family:'Avenir LT Std';src:url('https://bluntgadgets.com/_next/static/media/AvenirLTStd_Black-s.p.ab974bf8.otf') format('opentype');font-style:normal;font-weight:900;font-display:swap}
+:root{font-family:'Avenir LT Std',Avenir,'Avenir Next',Arial,sans-serif}
+h1,h2,h3,h4,h5,h6,.store-logo,.store-product-name,.store-promo-copy strong{font-family:'Clash Display','Avenir LT Std',Avenir,sans-serif}
