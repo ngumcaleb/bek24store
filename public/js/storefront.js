@@ -60,7 +60,7 @@
 });
 
 document.querySelectorAll('[data-product-carousel]').forEach((carousel) => {
-    const card = carousel.querySelector('.simple-product-card');
+    const card = carousel.querySelector('.store-product-card');
     if (!card) return;
     const gap = parseFloat(getComputedStyle(carousel).columnGap) || 14;
     const step = card.getBoundingClientRect().width + gap;

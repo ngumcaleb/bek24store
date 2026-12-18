@@ -1,68 +1,64 @@
 @extends('layouts.shop')
-@section('title', 'BEK24Store — Smart and Reliable')
+@section('title', 'BEK24Store — Smart and reliable')
 @section('content')
-<div class="simple-storefront">
-    @if($featured->isNotEmpty() && !request('q') && !request('category'))
-        <section class="simple-hero" data-hero-carousel aria-label="Featured products">
-            <div class="hero-carousel-track">
-                @foreach($featured as $index => $slide)
-                    <article class="simple-hero-slide {{ $index === 0 ? 'is-active' : '' }}" style="--hero-product-image: url('{{ $slide->image_src }}')" data-hero-slide aria-hidden="{{ $index === 0 ? 'false' : 'true' }}">
-                        <a class="simple-hero-image" href="{{ route('shop.products.show', $slide) }}" aria-label="View {{ $slide->name }}">
-                            @if($slide->image_src)<img src="{{ $slide->image_src }}" alt="{{ $slide->name }}">@else<span>{{ $slide->category?->icon ?? '✳' }}</span>@endif
-                        </a>
-                        <div class="simple-hero-copy">
-                            <span>BEK24STORE · {{ strtoupper($slide->category?->name ?? 'FEATURED PICK') }}</span>
-                            <h1>{{ $slide->name }}</h1>
-                            <p>{{ \Illuminate\Support\Str::limit($slide->description ?: 'Smart and reliable technology for everyday life.', 100) }}</p>
-                            <form class="simple-hero-search" action="{{ route('shop.home') }}" data-product-search data-suggestions-url="{{ route('shop.search.suggestions') }}">
-                                <div class="classic-search-field">
-                                    <input type="search" name="q" placeholder="Search for a product..." autocomplete="off" role="combobox" aria-autocomplete="list" aria-haspopup="listbox" aria-expanded="false" aria-controls="hero-product-search-suggestions" data-search-input>
-                                    <div class="search-suggestions" id="hero-product-search-suggestions-{{ $index }}" role="listbox" aria-label="Product suggestions" hidden></div>
-                                    <button type="submit" aria-label="Search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></button>
-                                </div>
-                            </form>
-                            <a class="simple-featured-link" href="{{ route('shop.products.show', $slide) }}">View featured product <span>›</span></a>
-                        </div>
-                    </article>
-                @endforeach
-            </div>
-            @if($featured->count() > 1)
-                <div class="simple-hero-controls">
-                    <button type="button" data-hero-prev aria-label="Previous featured product">‹</button>
-                    <div class="simple-hero-dots">@foreach($featured as $index => $slide)<button type="button" data-hero-dot="{{ $index }}" aria-label="Show featured product {{ $index + 1 }}" aria-selected="{{ $index === 0 ? 'true' : 'false' }}" class="{{ $index === 0 ? 'is-active' : '' }}"></button>@endforeach</div>
-                    <button type="button" data-hero-next aria-label="Next featured product">›</button>
-                </div>
-            @endif
-        </section>
-    @endif
+@php($heroProduct = $featured->first() ?? $products->first())
 
-    @if($featured->isNotEmpty() && !request('q') && !request('category'))
-        <section class="simple-section" id="featured">
-            <div class="simple-section-heading"><h2>Best Seller</h2><a href="#collection">View all</a></div>
-            <div class="simple-product-grid simple-best-seller-track" data-product-carousel>
-                @foreach($featured->take(8) as $product)
+@if(!request('q') && !request('category'))
+    <section class="home-hero" aria-label="BEK24Store introduction">
+        @if($heroProduct?->image_src)
+            <img class="home-hero-image" src="{{ $heroProduct->image_src }}" alt="" fetchpriority="high">
+        @endif
+        <div class="home-hero-shade"></div>
+        <div class="home-hero-content">
+            <h1>Smart and reliable</h1>
+            <form class="store-search hero-search" action="{{ route('shop.home') }}" data-product-search data-suggestions-url="{{ route('shop.search.suggestions') }}">
+                <div class="store-search-field">
+                    <input type="search" name="q" placeholder="Search for any product here..." autocomplete="off" role="combobox" aria-autocomplete="list" aria-haspopup="listbox" aria-expanded="false" aria-controls="hero-search-suggestions" data-search-input>
+                    <div class="search-suggestions" id="hero-search-suggestions" role="listbox" aria-label="Product suggestions" hidden></div>
+                    <button type="submit" aria-label="Search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></button>
+                </div>
+            </form>
+        </div>
+    </section>
+@else
+    <div class="catalog-page-title"><h1>{{ request('q') ? 'Search results' : ($categories->firstWhere('slug', request('category'))?->name ?? 'Products') }}</h1></div>
+@endif
+
+<div class="catalog-container">
+    @if(!request('q') && !request('category') && $featured->isNotEmpty())
+        <section class="catalog-section best-sellers" id="featured">
+            <div class="section-heading"><h2>Best Seller</h2><a href="#collection">View all</a></div>
+            <div class="best-seller-track" data-product-carousel>
+                @foreach($featured->take(10) as $product)
                     @include('shop.partials.simple-product-card', ['product' => $product])
                 @endforeach
             </div>
             @if($featured->count() > 3)
-                <div class="simple-product-arrows"><button type="button" data-product-prev aria-label="Previous products">‹</button><button type="button" data-product-next aria-label="Next products">›</button></div>
+                <div class="carousel-arrows"><button type="button" data-product-prev aria-label="Previous products">‹</button><button type="button" data-product-next aria-label="Next products">›</button></div>
             @endif
         </section>
+
+        @if($featured->get(1)?->image_src)
+            <a class="store-promo" href="{{ route('shop.products.show', $featured->get(1)) }}">
+                <span class="store-promo-copy"><small>BEK24STORE PICKS</small><strong>Find your next favorite.</strong><span>Good technology. Helpful people. <b>›</b></span></span>
+                <img src="{{ $featured->get(1)->image_src }}" alt="{{ $featured->get(1)->name }}" loading="lazy">
+            </a>
+        @endif
     @endif
 
-    <section class="simple-section" id="collection">
-        <div class="simple-section-heading">
+    <section class="catalog-section recommended" id="collection">
+        <div class="section-heading">
             <h2>{{ request('q') ? 'Search results' : (request('category') ? ($categories->firstWhere('slug', request('category'))?->name ?? 'Products') : 'Recommended Products') }}</h2>
             <span>{{ $products->total() }} products</span>
         </div>
-        <div class="simple-product-grid">
+        <div class="store-product-grid">
             @forelse($products as $product)
                 @include('shop.partials.simple-product-card', ['product' => $product])
             @empty
-                <div class="simple-empty">No products found. Try another search or browse all products.</div>
+                <p class="empty-products">No products found. Try another search or browse all products.</p>
             @endforelse
         </div>
-        @if($products->hasPages())<div class="simple-pagination">{{ $products->links() }}</div>@endif
+        @if($products->hasPages())<div class="store-pagination">{{ $products->links() }}</div>@endif
     </section>
 </div>
 @endsection
