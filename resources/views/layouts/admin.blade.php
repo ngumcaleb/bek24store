@@ -18,6 +18,7 @@
         <a class="admin-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}" href="{{ route('admin.dashboard') }}"><span>▦</span> Overview</a>
         <a class="admin-link {{ request()->routeIs('admin.products.*') ? 'active' : '' }}" href="{{ route('admin.products.index') }}"><span>▧</span> Products</a>
         <a class="admin-link {{ request()->routeIs('admin.categories.*') ? 'active' : '' }}" href="{{ route('admin.categories.index') }}"><span>◈</span> Categories</a>
+        <a class="admin-link {{ request()->routeIs('admin.storefront.*') ? 'active' : '' }}" href="{{ route('admin.storefront.edit') }}"><span>▧</span> Storefront</a>
         </nav>
         <div class="admin-sidebar-bottom">
             <div class="admin-user"><div class="user-avatar">{{ strtoupper(substr(auth()->user()->name, 0, 1)) }}</div><div><b>{{ auth()->user()->name }}</b><small>Store administrator</small></div><form method="POST" action="{{ route('logout') }}">@csrf<button title="Sign out">↗</button></form></div>
@@ -43,6 +44,7 @@
                     <a class="admin-utility-action" href="{{ route('admin.products.create') }}"><span class="utility-icon utility-blue">＋</span><span><b>Add a product</b><small>List a new item in your store</small></span><i>›</i></a>
                     <a class="admin-utility-action" href="{{ route('admin.products.index') }}"><span class="utility-icon utility-violet">▧</span><span><b>Manage products</b><small>Update prices, photos, and stock</small></span><i>›</i></a>
                     <a class="admin-utility-action" href="{{ route('admin.categories.index') }}"><span class="utility-icon utility-amber">◇</span><span><b>Manage categories</b><small>Keep your collection organized</small></span><i>›</i></a>
+                    <a class="admin-utility-action" href="{{ route('admin.storefront.edit') }}"><span class="utility-icon utility-blue">▧</span><span><b>Storefront hero</b><small>Choose the homepage background image</small></span><i>›</i></a>
                 </section>
                 <section class="admin-store-preview">
                     <span>YOUR STOREFRONT</span>

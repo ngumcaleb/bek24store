@@ -4,7 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Models\Category;
 use App\Models\Product;
+use App\Models\StoreSetting;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class ShopController extends Controller
 {
@@ -48,7 +50,9 @@ class ShopController extends Controller
             ->when($request->filled('q'), fn ($q) => $q->where(fn ($s) => $s->where('name', 'like', '%'.$request->q.'%')->orWhere('description', 'like', '%'.$request->q.'%')))
             ->latest()->paginate(12)->withQueryString();
         $featured = Product::with(['category', 'images'])->where('is_active', true)->where('is_featured', true)->latest('updated_at')->get();
-        return view('shop.home', compact('categories', 'products', 'featured'));
+        $heroBackgroundPath = StoreSetting::query()->whereKey('hero_background')->value('value');
+        $heroBackgroundImage = $heroBackgroundPath ? Storage::disk('r2')->url($heroBackgroundPath) : null;
+        return view('shop.home', compact('categories', 'products', 'featured', 'heroBackgroundImage'));
     }
 
     public function show(Product $product)

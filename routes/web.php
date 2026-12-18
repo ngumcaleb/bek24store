@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\ProductController as AdminProductController;
 use App\Http\Controllers\Admin\CategoryController as AdminCategoryController;
+use App\Http\Controllers\Admin\StorefrontSettingsController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\ShopController;
 use Illuminate\Support\Facades\Route;
@@ -21,6 +22,8 @@ Route::post('/admin/logout', [LoginController::class, 'destroy'])->middleware('a
 
 Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
     Route::get('/', DashboardController::class)->name('dashboard');
+    Route::get('/storefront', [StorefrontSettingsController::class, 'edit'])->name('storefront.edit');
+    Route::put('/storefront', [StorefrontSettingsController::class, 'update'])->name('storefront.update');
     Route::resource('products', AdminProductController::class)->except('show');
     Route::resource('categories', AdminCategoryController::class)->except(['show', 'create', 'edit']);
 });

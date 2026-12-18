@@ -4,7 +4,9 @@
 @php($heroProduct = $featured->first() ?? $products->first())
 
 <section class="home-hero" aria-label="BEK24Store introduction">
-    @if($heroProduct?->image_src)
+    @if($heroBackgroundImage)
+        <img class="home-hero-image" src="{{ $heroBackgroundImage }}" alt="" fetchpriority="high">
+    @elseif($heroProduct?->image_src)
         <img class="home-hero-image" src="{{ $heroProduct->image_src }}" alt="" fetchpriority="high">
     @endif
     <div class="home-hero-shade"></div>
