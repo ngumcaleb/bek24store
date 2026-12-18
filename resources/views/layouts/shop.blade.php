@@ -16,7 +16,7 @@
     <link rel="stylesheet" href="{{ asset('css/reference-fonts.css') }}?v=1">
     <link rel="stylesheet" href="{{ asset('css/brand-colors.css') }}?v=3">
     <link rel="stylesheet" href="{{ asset('css/responsive-type.css') }}?v=4">
-    <link rel="stylesheet" href="{{ asset('css/sticky-header.css') }}?v=4">
+    <link rel="stylesheet" href="{{ asset('css/sticky-header.css') }}?v=5">
     <link rel="stylesheet" href="{{ asset('css/hero-fonts.css') }}?v=1">
 </head>
 <body class="storefront-body {{ request()->routeIs('shop.home') ? 'storefront-home' : '' }}">
@@ -39,7 +39,7 @@
                 <a href="{{ route('shop.home') }}#collection">All products</a>
                 <a href="{{ route('shop.home') }}#featured">Featured</a>
                 @foreach($categories ?? [] as $category)
-                    <a href="{{ route('shop.home', ['category' => $category->slug]) }}#collection">{{ $category->name }}</a>
+                    <a class="more-category-link{{ $loop->iteration <= 3 ? ' more-category-primary' : '' }}" href="{{ route('shop.home', ['category' => $category->slug]) }}#collection">{{ $category->name }}</a>
                 @endforeach
                 <a href="{{ route('shop.contact') }}">Contact us</a>
                 <a class="more-whatsapp" href="https://wa.me/{{ config('shop.whatsapp_number') }}?text={{ urlencode('Hello BEK24Store, I would like help choosing a product.') }}" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp</a>
@@ -51,7 +51,7 @@
     <div class="store-nav-inner">
         <a href="{{ route('shop.home') }}#collection">All products</a>
         <a href="{{ route('shop.home') }}#featured">Featured</a>
-        @foreach(($categories ?? collect())->take(6) as $category)
+        @foreach(($categories ?? collect())->take(3) as $category)
             <a href="{{ route('shop.home', ['category' => $category->slug]) }}#collection">{{ $category->name }}</a>
         @endforeach
     </div>
