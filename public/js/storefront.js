@@ -68,3 +68,33 @@ document.querySelectorAll('[data-product-carousel]').forEach((carousel) => {
     section?.querySelector('[data-product-prev]')?.addEventListener('click', () => carousel.scrollBy({ left: -step, behavior: 'smooth' }));
     section?.querySelector('[data-product-next]')?.addEventListener('click', () => carousel.scrollBy({ left: step, behavior: 'smooth' }));
 });
+
+document.querySelectorAll('[data-picks-carousel]').forEach((carousel) => {
+    const slides = Array.from(carousel.querySelectorAll('[data-promo-slide]'));
+    const dots = Array.from(carousel.querySelectorAll('[data-promo-dot]'));
+    if (slides.length < 2) return;
+
+    let activeIndex = 0;
+    let timer;
+    const show = (index) => {
+        activeIndex = (index + slides.length) % slides.length;
+        slides.forEach((slide, i) => {
+            const active = i === activeIndex;
+            slide.classList.toggle('is-active', active);
+            slide.setAttribute('aria-hidden', String(!active));
+        });
+        dots.forEach((dot, i) => dot.setAttribute('aria-selected', String(i === activeIndex)));
+    };
+    const stop = () => window.clearInterval(timer);
+    const start = () => { stop(); timer = window.setInterval(() => show(activeIndex + 1), 4000); };
+
+    carousel.querySelector('[data-promo-prev]')?.addEventListener('click', () => { show(activeIndex - 1); start(); });
+    carousel.querySelector('[data-promo-next]')?.addEventListener('click', () => { show(activeIndex + 1); start(); });
+    dots.forEach((dot) => dot.addEventListener('click', () => { show(Number(dot.dataset.promoDot)); start(); }));
+    carousel.addEventListener('mouseenter', stop);
+    carousel.addEventListener('mouseleave', start);
+    carousel.addEventListener('focusin', stop);
+    carousel.addEventListener('focusout', (event) => { if (!carousel.contains(event.relatedTarget)) start(); });
+    document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());
+    start();
+});

@@ -9,3 +9,21 @@
 .detail-image-thumbnails button.is-active{border-color:var(--bek-blue);box-shadow:0 0 0 1px var(--bek-blue)}
 .product-sheet-thumbnails button.is-active{border-color:var(--bek-blue)}
 .product-sheet-related-card:hover{border-color:var(--bek-blue)}
+.store-promo[data-picks-carousel]{height:176px;display:block;padding:0}
+.store-promo-slide{position:absolute;inset:0;display:none;align-items:center;overflow:hidden;padding:18px 25px}
+.store-promo-slide.is-active{display:flex;animation:promo-fade-in .35s ease}
+.store-promo-slide[aria-hidden="true"]{pointer-events:none}
+.store-promo-slide>img{position:absolute;inset:0 3% 0 auto;width:42%;height:100%;object-fit:contain;filter:drop-shadow(0 6px 10px #071b3760)}
+.store-promo-copy{max-width:55%;gap:5px}
+.store-promo-copy>strong{display:-webkit-box;overflow:hidden;color:#fff;font-size:22px;line-height:1.14;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+.store-promo-copy>span{color:#e8f3ff;font-size:12px}
+.store-promo-price{color:#fff;font-size:17px}
+.store-promo-discover{width:max-content;display:inline-flex;align-items:center;gap:8px;margin-top:5px;padding:9px 13px;border:0;border-radius:3px;background:#fff;color:#0754ad;font-size:11px;font-weight:800;cursor:pointer}
+.store-promo-discover:hover{background:#eaf4ff}
+.store-promo-arrow{position:absolute;top:50%;z-index:5;width:32px;height:36px;transform:translateY(-50%);border:1px solid #ffffff70;border-radius:4px;background:#072c5a50;color:#fff;font-size:26px;line-height:1;cursor:pointer}
+.store-promo-prev{left:9px}.store-promo-next{right:9px}
+.store-promo-dots{position:absolute;right:50%;bottom:8px;z-index:6;display:flex;gap:5px;transform:translateX(50%)}
+.store-promo-dots button{width:7px;height:7px;padding:0;border:0;border-radius:50%;background:#ffffff80;cursor:pointer}
+.store-promo-dots button[aria-selected="true"]{width:18px;border-radius:5px;background:#fff}
+@keyframes promo-fade-in{from{opacity:.5}to{opacity:1}}
+@media(max-width:760px){.store-promo[data-picks-carousel]{height:150px}.store-promo-slide{padding:12px 15px 20px}.store-promo-slide>img{right:2%;width:39%}.store-promo-copy{max-width:60%;gap:4px}.store-promo-copy>strong{font-size:16px}.store-promo-copy>span{font-size:11px}.store-promo-price{font-size:14px}.store-promo-discover{margin-top:2px;padding:7px 9px;font-size:9px}.store-promo-arrow{width:25px;height:30px;font-size:21px}.store-promo-prev{left:5px}.store-promo-next{right:5px}.store-promo-dots{bottom:6px}}

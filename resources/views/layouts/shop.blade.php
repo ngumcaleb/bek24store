@@ -11,8 +11,8 @@
     <link rel="stylesheet" href="{{ asset('css/storefront-reference.css') }}?v=2">
     <link rel="stylesheet" href="{{ asset('css/product-sheet.css') }}?v=3">
     <link rel="stylesheet" href="{{ asset('css/reference-fonts.css') }}?v=1">
-    <link rel="stylesheet" href="{{ asset('css/brand-colors.css') }}?v=2">
-    <link rel="stylesheet" href="{{ asset('css/responsive-type.css') }}?v=1">
+    <link rel="stylesheet" href="{{ asset('css/brand-colors.css') }}?v=3">
+    <link rel="stylesheet" href="{{ asset('css/responsive-type.css') }}?v=2">
 </head>
 <body class="storefront-body {{ request()->routeIs('shop.home') ? 'storefront-home' : '' }}">
 <header class="store-header">
@@ -74,8 +74,8 @@
     </section>
 </div>
 
-<script src="{{ asset('js/storefront.js') }}?v=5" defer></script>
+<script src="{{ asset('js/storefront.js') }}?v=6" defer></script>
 <script src="{{ asset('js/product-search.js') }}?v=2" defer></script>
-<script src="{{ asset('js/product-sheet.js') }}?v=3" defer></script>
+<script src="{{ asset('js/product-sheet.js') }}?v=4" defer></script>
 </body>
 </html>

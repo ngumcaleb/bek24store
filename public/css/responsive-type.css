@@ -23,6 +23,10 @@
     .store-promo-copy strong{font-size:16px}
     .store-promo-copy>span{font-size:12px}
     .store-promo-copy>span b{font-size:17px}
+    .store-promo[data-picks-carousel]{height:150px}
+    .store-promo[data-picks-carousel] .store-promo-slide{height:100%;margin:0}
+    .store-promo[data-picks-carousel] .store-promo-copy>strong{font-size:16px}
+    .store-promo[data-picks-carousel] .store-promo-discover{font-size:10px}
     .catalog-page-title h1{font-size:22px}
     .store-footer{gap:12px 18px;padding:20px 12px;font-size:12px}
     .store-footer-brand{font-size:16px}

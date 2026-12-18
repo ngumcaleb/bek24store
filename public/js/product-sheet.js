@@ -105,7 +105,7 @@
     };
 
     document.addEventListener('click', (event) => {
-        const link = event.target.closest('.store-product-card a');
+        const link = event.target.closest('.store-product-card a, [data-open-product-sheet]');
         if (!link) return;
         const card = link.closest('[data-product-modal]');
         if (!card) return;
