@@ -16,7 +16,7 @@
     <link rel="stylesheet" href="{{ asset('css/reference-fonts.css') }}?v=1">
     <link rel="stylesheet" href="{{ asset('css/brand-colors.css') }}?v=3">
     <link rel="stylesheet" href="{{ asset('css/responsive-type.css') }}?v=4">
-    <link rel="stylesheet" href="{{ asset('css/sticky-header.css') }}?v=5">
+    <link rel="stylesheet" href="{{ asset('css/sticky-header.css') }}?v=6">
     <link rel="stylesheet" href="{{ asset('css/hero-fonts.css') }}?v=1">
 </head>
 <body class="storefront-body {{ request()->routeIs('shop.home') ? 'storefront-home' : '' }}">
@@ -33,7 +33,7 @@
                 <button type="submit" aria-label="Search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></button>
             </div>
         </form>
-        <details class="store-more">
+        <details class="store-more store-more-mobile">
             <summary><span class="more-desktop-label">More</span><span class="more-mobile-label">Categories</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
             <div class="store-more-menu">
                 <a href="{{ route('shop.home') }}#collection">All products</a>
@@ -54,6 +54,16 @@
         @foreach(($categories ?? collect())->take(3) as $category)
             <a href="{{ route('shop.home', ['category' => $category->slug]) }}#collection">{{ $category->name }}</a>
         @endforeach
+        <details class="store-more store-more-desktop">
+            <summary><span>More</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
+            <div class="store-more-menu">
+                @foreach(($categories ?? collect())->skip(3) as $category)
+                    <a href="{{ route('shop.home', ['category' => $category->slug]) }}#collection">{{ $category->name }}</a>
+                @endforeach
+                <a class="more-whatsapp" href="https://wa.me/{{ config('shop.whatsapp_number') }}?text={{ urlencode('Hello BEK24Store, I would like help choosing a product.') }}" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp</a>
+            </div>
+        </details>
+        <a class="store-nav-contact" href="{{ route('shop.contact') }}">Contact</a>
     </div>
 </nav>
 
