@@ -10,7 +10,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" referrerpolicy="no-referrer">
     <link rel="stylesheet" href="{{ asset('css/search-suggestions.css') }}?v=3">
-    <link rel="stylesheet" href="{{ asset('css/storefront-reference.css') }}?v=1">
+    <link rel="stylesheet" href="{{ asset('css/storefront-reference.css') }}?v=2">
 </head>
 <body class="storefront-body {{ request()->routeIs('shop.home') ? 'storefront-home' : '' }}">
 <header class="store-header">
@@ -26,19 +26,27 @@
                 <button type="submit" aria-label="Search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></button>
             </div>
         </form>
-        <a class="store-whatsapp" href="https://wa.me/{{ config('shop.whatsapp_number') }}?text={{ urlencode('Hello BEK24Store, I would like help choosing a product.') }}" target="_blank" rel="noopener" aria-label="Contact BEK24Store on WhatsApp">
-            <i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span>WhatsApp</span>
-        </a>
+        <details class="store-more">
+            <summary><span class="more-desktop-label">More</span><span class="more-mobile-label">Categories</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
+            <div class="store-more-menu">
+                <a href="{{ route('shop.home') }}#collection">All products</a>
+                <a href="{{ route('shop.home') }}#featured">Featured</a>
+                @foreach($categories ?? [] as $category)
+                    <a href="{{ route('shop.home', ['category' => $category->slug]) }}#collection">{{ $category->name }}</a>
+                @endforeach
+                <a href="{{ route('shop.contact') }}">Contact us</a>
+                <a class="more-whatsapp" href="https://wa.me/{{ config('shop.whatsapp_number') }}?text={{ urlencode('Hello BEK24Store, I would like help choosing a product.') }}" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp</a>
+            </div>
+        </details>
     </div>
 </header>
 <nav class="store-nav" aria-label="Main navigation">
     <div class="store-nav-inner">
         <a href="{{ route('shop.home') }}#collection">All products</a>
         <a href="{{ route('shop.home') }}#featured">Featured</a>
-        @foreach($categories ?? [] as $category)
+        @foreach(($categories ?? collect())->take(6) as $category)
             <a href="{{ route('shop.home', ['category' => $category->slug]) }}#collection">{{ $category->name }}</a>
         @endforeach
-        <a href="{{ route('shop.contact') }}">Contact</a>
     </div>
 </nav>
 
