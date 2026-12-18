@@ -1,7 +1,7 @@
 <article class="simple-product-card">
     <a class="simple-product-image" href="{{ route('shop.products.show', $product) }}">
         @if($product->image_src)<img loading="lazy" src="{{ $product->image_src }}" alt="{{ $product->name }}">@else<span>{{ $product->category?->icon ?? '✳' }}</span>@endif
-        @if($product->is_featured)<span class="simple-product-badge">Featured</span>@endif
+        @if($product->stock < 1)<span class="simple-product-badge is-sold-out">Sold out</span>@elseif($product->is_featured)<span class="simple-product-badge">Best seller</span>@endif
     </a>
     <div class="simple-product-info">
         <small>{{ $product->category?->name ?? 'BEK24Store' }}</small>

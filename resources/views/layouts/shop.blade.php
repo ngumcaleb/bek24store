@@ -10,7 +10,7 @@
     <link rel="stylesheet" href="{{ asset('css/storefront.css') }}?v=30">
     <link rel="stylesheet" href="{{ asset('css/mobile-header.css') }}?v=2">
     <link rel="stylesheet" href="{{ asset('css/search-suggestions.css') }}?v=3">
-    <link rel="stylesheet" href="{{ asset('css/simple-storefront.css') }}?v=2">
+    <link rel="stylesheet" href="{{ asset('css/simple-storefront.css') }}?v=4">
     <style>
         .classic-search-field{display:flex!important;flex:1 1 0%;width:100%;min-width:0;position:relative}
         .classic-search-field>input{flex:1 1 0%;width:100%;min-width:0}
@@ -39,6 +39,6 @@
 <nav class="classic-nav"><div class="classic-wrap classic-nav-inner"><a href="{{ route('shop.home') }}#collection">All products</a><a href="{{ route('shop.home') }}#featured">Featured</a>@foreach($categories ?? [] as $category)<a href="{{ route('shop.home', ['category' => $category->slug]) }}#collection">{{ $category->name }}</a>@endforeach<a href="{{ route('shop.contact') }}">Contact</a></div></nav>
 <main>@yield('content')</main>
 <footer class="classic-footer"><div class="classic-wrap footer-columns"><div class="footer-about"><a class="classic-logo footer-logo" href="{{ route('shop.home') }}"><img class="classic-logo-image" src="{{ asset('images/bek24store-logo.png') }}" alt=""><span>BEK24Store</span></a><p>Good technology should make everyday life better. We bring together useful devices, honest service, and personal support.</p><div class="footer-social"><a href="{{ route('shop.contact') }}" aria-label="Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a><a href="{{ route('shop.contact') }}" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a><a target="_blank" rel="noopener" href="https://wa.me/{{ config('shop.whatsapp_number') }}?text={{ urlencode('Hello BEK24Store, I would like help choosing a product.') }}" aria-label="WhatsApp BEK24Store"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a></div></div><div><h4>Customer service</h4><a href="{{ route('shop.contact') }}">Contact us</a><a href="{{ route('shop.contact') }}">Product advice</a><a href="{{ route('shop.home') }}#collection">Browse products</a></div><div><h4>Explore BEK24Store</h4><a href="{{ route('shop.home') }}">Home</a><a href="{{ route('shop.home') }}#featured">Featured collection</a><a href="{{ route('login') }}">Admin sign in</a></div><div><h4>Get in touch</h4><p>Questions about a product? We’re happy to help you find the right fit.</p><a class="footer-whatsapp" target="_blank" rel="noopener" href="https://wa.me/{{ config('shop.whatsapp_number') }}?text={{ urlencode('Hello BEK24Store, I have a question.') }}">Chat with us on WhatsApp ↗</a></div></div><div class="footer-legal"><div class="classic-wrap"><span>© {{ date('Y') }} BEK24Store. All rights reserved.</span><span>Considered tech, friendly service.</span></div></div></footer>
-<script src="{{ asset('js/storefront.js') }}?v=2" defer></script>
+<script src="{{ asset('js/storefront.js') }}?v=3" defer></script>
 <script src="{{ asset('js/product-search.js') }}?v=2" defer></script>
 </body></html>

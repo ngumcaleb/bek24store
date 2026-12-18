@@ -39,11 +39,14 @@
     @if($featured->isNotEmpty() && !request('q') && !request('category'))
         <section class="simple-section" id="featured">
             <div class="simple-section-heading"><h2>Best Seller</h2><a href="#collection">View all</a></div>
-            <div class="simple-product-grid">
+            <div class="simple-product-grid simple-best-seller-track" data-product-carousel>
                 @foreach($featured->take(8) as $product)
                     @include('shop.partials.simple-product-card', ['product' => $product])
                 @endforeach
             </div>
+            @if($featured->count() > 3)
+                <div class="simple-product-arrows"><button type="button" data-product-prev aria-label="Previous products">‹</button><button type="button" data-product-next aria-label="Next products">›</button></div>
+            @endif
         </section>
     @endif
 
