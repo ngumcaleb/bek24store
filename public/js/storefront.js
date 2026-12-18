@@ -98,3 +98,20 @@ document.querySelectorAll('[data-picks-carousel]').forEach((carousel) => {
     document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());
     start();
 });
+
+const stickyHeader = document.querySelector('.store-header');
+const stickyNav = document.querySelector('.store-nav');
+if (stickyHeader) {
+    let scrollUpdatePending = false;
+    const updateStickyHeader = () => {
+        stickyHeader.classList.toggle('is-scrolled', window.scrollY > 24);
+        stickyNav?.classList.toggle('is-scrolled', window.scrollY > 24);
+        scrollUpdatePending = false;
+    };
+    window.addEventListener('scroll', () => {
+        if (scrollUpdatePending) return;
+        scrollUpdatePending = true;
+        window.requestAnimationFrame(updateStickyHeader);
+    }, { passive: true });
+    updateStickyHeader();
+}

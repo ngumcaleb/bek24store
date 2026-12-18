@@ -1,0 +1,15 @@
+/* Keep the storefront navigation available without covering page content. */
+.store-header{position:fixed;top:0;left:0;right:0;z-index:60;width:100%}
+.store-nav{position:fixed;top:54px;left:0;right:0;z-index:55;width:100%}
+body:not(.storefront-home) .store-main{padding-top:90px}
+.storefront-home:has(.home-hero) .store-header{position:fixed;inset:0 0 auto;z-index:70}
+.storefront-home:has(.home-hero) .store-nav{position:fixed;inset:0 0 auto;z-index:65}
+.storefront-home:has(.home-hero) .store-header.is-scrolled{background:#171717}
+.storefront-home:has(.home-hero) .store-nav.is-scrolled{background:#171717}
+@media(max-width:760px){
+    .store-nav{top:94px}
+    body:not(.storefront-home) .store-main{padding-top:124px}
+    .storefront-home:has(.home-hero) .store-header{height:44px}
+    .storefront-home:has(.home-hero) .store-nav{display:none}
+    .storefront-home:has(.home-hero) .store-header.is-scrolled{background:#fff}
+}
