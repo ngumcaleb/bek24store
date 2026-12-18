@@ -9,7 +9,12 @@ body:not(.storefront-home) .store-main{padding-top:90px}
 @media(max-width:760px){
     .store-nav{top:94px}
     body:not(.storefront-home) .store-main{padding-top:124px}
-    .storefront-home:has(.home-hero) .store-header{height:44px}
+    .storefront-home:has(.home-hero) .store-header{height:60px}
+    .storefront-home:has(.home-hero) .store-header-inner{height:60px}
+    .storefront-home:has(.home-hero) .store-logo{font-size:15px}
+    .storefront-home:has(.home-hero) .store-logo img{width:30px;height:30px}
+    .storefront-home:has(.home-hero) .store-more summary{min-width:112px;height:40px;font-size:13px}
+    .storefront-home:has(.home-hero) .home-hero-content{margin-top:84px}
     .storefront-home:has(.home-hero) .store-nav{display:none}
     .storefront-home:has(.home-hero) .store-header.is-scrolled{background:#fff}
 }
