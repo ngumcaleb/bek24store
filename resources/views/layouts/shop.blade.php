@@ -12,9 +12,9 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" referrerpolicy="no-referrer">
     <link rel="stylesheet" href="{{ asset('css/search-suggestions.css') }}?v=3">
     <link rel="stylesheet" href="{{ asset('css/storefront-reference.css') }}?v=2">
-    <link rel="stylesheet" href="{{ asset('css/product-sheet.css') }}?v=3">
+    <link rel="stylesheet" href="{{ asset('css/product-sheet.css') }}?v=4">
     <link rel="stylesheet" href="{{ asset('css/reference-fonts.css') }}?v=1">
-    <link rel="stylesheet" href="{{ asset('css/brand-colors.css') }}?v=3">
+    <link rel="stylesheet" href="{{ asset('css/brand-colors.css') }}?v=4">
     <link rel="stylesheet" href="{{ asset('css/responsive-type.css') }}?v=4">
     <link rel="stylesheet" href="{{ asset('css/sticky-header.css') }}?v=6">
     <link rel="stylesheet" href="{{ asset('css/hero-fonts.css') }}?v=1">

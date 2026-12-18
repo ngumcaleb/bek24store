@@ -13,6 +13,7 @@
     </a>
     <div class="store-product-info">
         <small>{{ $product->category?->name ?? 'BEK24Store' }}</small>
+        <div class="store-product-rating" aria-hidden="true"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
         <a class="store-product-name" href="{{ route('shop.products.show', $product) }}">{{ $product->name }}</a>
         <strong>{{ number_format((float) $product->price, 0) }} <small>{{ config('shop.currency') }}</small></strong>
     </div>

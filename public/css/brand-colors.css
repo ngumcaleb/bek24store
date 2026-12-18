@@ -9,6 +9,7 @@
 .detail-image-thumbnails button.is-active{border-color:var(--bek-blue);box-shadow:0 0 0 1px var(--bek-blue)}
 .product-sheet-thumbnails button.is-active{border-color:var(--bek-blue)}
 .product-sheet-related-card:hover{border-color:var(--bek-blue)}
+.store-product-rating{display:flex;gap:2px;color:#ff9d00;font-size:11px;line-height:1}
 .store-promo[data-picks-carousel]{height:176px;display:block;padding:0}
 .store-promo-slide{position:absolute;inset:0;display:none;align-items:center;overflow:hidden;padding:18px 25px}
 .store-promo-slide.is-active{display:flex;animation:promo-fade-in .35s ease}
