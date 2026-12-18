@@ -9,7 +9,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" referrerpolicy="no-referrer">
     <link rel="stylesheet" href="{{ asset('css/search-suggestions.css') }}?v=3">
     <link rel="stylesheet" href="{{ asset('css/storefront-reference.css') }}?v=2">
-    <link rel="stylesheet" href="{{ asset('css/product-sheet.css') }}?v=2">
+    <link rel="stylesheet" href="{{ asset('css/product-sheet.css') }}?v=3">
     <link rel="stylesheet" href="{{ asset('css/reference-fonts.css') }}?v=1">
 </head>
 <body class="storefront-body {{ request()->routeIs('shop.home') ? 'storefront-home' : '' }}">
@@ -68,11 +68,12 @@
             <div class="product-sheet-gallery"><img data-sheet-image src="" alt=""><div class="product-sheet-thumbnails" data-sheet-thumbnails></div></div>
             <div class="product-sheet-info"><small data-sheet-category></small><h2 id="product-sheet-title" data-sheet-title></h2><strong class="product-sheet-price"><span data-sheet-price></span> <small data-sheet-currency></small></strong><p class="product-sheet-description" data-sheet-description></p><span class="product-sheet-stock" data-sheet-stock></span><a class="product-sheet-whatsapp" data-sheet-whatsapp target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Ask about this product</a></div>
         </div>
+        <section class="product-sheet-related" data-sheet-related hidden><h3>Related products</h3><div class="product-sheet-related-list" data-sheet-related-list></div></section>
     </section>
 </div>
 
 <script src="{{ asset('js/storefront.js') }}?v=4" defer></script>
 <script src="{{ asset('js/product-search.js') }}?v=2" defer></script>
-<script src="{{ asset('js/product-sheet.js') }}?v=2" defer></script>
+<script src="{{ asset('js/product-sheet.js') }}?v=3" defer></script>
 </body>
 </html>

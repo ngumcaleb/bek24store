@@ -59,5 +59,36 @@ class ShopController extends Controller
         return view('shop.product', compact('product', 'related'));
     }
 
+    public function related(Product $product)
+    {
+        abort_unless($product->is_active, 404);
+
+        if (! $product->category_id) {
+            return response()->json([]);
+        }
+
+        $related = Product::with(['category', 'images'])
+            ->where('is_active', true)
+            ->where('category_id', $product->category_id)
+            ->whereKeyNot($product->id)
+            ->latest('updated_at')
+            ->limit(8)
+            ->get()
+            ->map(fn (Product $item) => [
+                'name' => $item->name,
+                'category' => $item->category?->name ?? 'BEK24Store',
+                'price' => number_format((float) $item->price, 0),
+                'currency' => config('shop.currency'),
+                'description' => $item->description ?: 'Message our team for details, availability, and help choosing the right fit.',
+                'stock' => $item->stock > 0 ? 'Available now' : 'Ask us about availability',
+                'image' => $item->image_src,
+                'images' => $item->images->map(fn ($image) => $image->image_src)->filter()->prepend($item->image_src)->filter()->unique(fn ($image) => $image)->values(),
+                'related_url' => route('shop.products.related', $item),
+                'whatsapp' => 'https://wa.me/'.config('shop.whatsapp_number').'?text='.urlencode('Hello BEK24Store, I am interested in '.$item->name.'. Is it available?'),
+            ]);
+
+        return response()->json($related);
+    }
+
     public function contact() { return view('shop.contact'); }
 }

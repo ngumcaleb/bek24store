@@ -5,8 +5,11 @@
     const sheet = backdrop.querySelector('.product-sheet');
     const image = backdrop.querySelector('[data-sheet-image]');
     const thumbnails = backdrop.querySelector('[data-sheet-thumbnails]');
+    const relatedSection = backdrop.querySelector('[data-sheet-related]');
+    const relatedList = backdrop.querySelector('[data-sheet-related-list]');
     const closeButton = backdrop.querySelector('[data-product-sheet-close]');
     let previousFocus = null;
+    let relatedRequest;
 
     const close = () => {
         backdrop.hidden = true;
@@ -16,6 +19,8 @@
 
     const show = (card) => {
         const data = card.dataset;
+        relatedRequest?.abort();
+        relatedRequest = null;
         let images = [];
         try { images = JSON.parse(data.productImages || '[]').filter(Boolean); } catch (_) {}
         if (!images.length && data.productImage) images = [data.productImage];
@@ -46,6 +51,52 @@
             });
             thumbnails.append(button);
         });
+
+        relatedSection.hidden = true;
+        relatedList.replaceChildren();
+        if (data.productRelatedUrl) {
+            relatedRequest = new AbortController();
+            fetch(data.productRelatedUrl, { headers: { Accept: 'application/json' }, signal: relatedRequest.signal })
+                .then((response) => response.ok ? response.json() : [])
+                .then((products) => {
+                    if (!Array.isArray(products) || !products.length) return;
+                    products.forEach((product) => {
+                        const item = document.createElement('button');
+                        item.type = 'button';
+                        item.className = 'product-sheet-related-card';
+                        item.dataset.productModal = '';
+                        item.dataset.productName = product.name || '';
+                        item.dataset.productPrice = product.price || '';
+                        item.dataset.productCurrency = product.currency || '';
+                        item.dataset.productCategory = product.category || '';
+                        item.dataset.productDescription = product.description || '';
+                        item.dataset.productStock = product.stock || '';
+                        item.dataset.productImage = product.image || '';
+                        item.dataset.productImages = JSON.stringify(product.images || []);
+                        item.dataset.productWhatsapp = product.whatsapp || '#';
+                        item.dataset.productRelatedUrl = product.related_url || '';
+
+                        const photo = document.createElement('span');
+                        photo.className = 'product-sheet-related-photo';
+                        if (product.image) {
+                            const thumb = document.createElement('img');
+                            thumb.src = product.image;
+                            thumb.alt = '';
+                            thumb.loading = 'lazy';
+                            photo.append(thumb);
+                        }
+                        const name = document.createElement('strong');
+                        name.textContent = product.name || '';
+                        const price = document.createElement('small');
+                        price.textContent = `${product.price || ''} ${product.currency || ''}`.trim();
+                        item.append(photo, name, price);
+                        item.addEventListener('click', () => show(item));
+                        relatedList.append(item);
+                    });
+                    relatedSection.hidden = false;
+                })
+                .catch((error) => { if (error.name !== 'AbortError') relatedSection.hidden = true; });
+        }
 
         previousFocus = document.activeElement;
         backdrop.hidden = false;
