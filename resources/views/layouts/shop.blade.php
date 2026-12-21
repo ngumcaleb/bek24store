@@ -16,7 +16,7 @@
     <link rel="stylesheet" href="{{ asset('css/reference-fonts.css') }}?v=1">
     <link rel="stylesheet" href="{{ asset('css/brand-colors.css') }}?v=7">
     <link rel="stylesheet" href="{{ asset('css/responsive-type.css') }}?v=5">
-    <link rel="stylesheet" href="{{ asset('css/sticky-header.css') }}?v=8">
+    <link rel="stylesheet" href="{{ asset('css/sticky-header.css') }}?v=9">
     <link rel="stylesheet" href="{{ asset('css/hero-fonts.css') }}?v=2">
     <link rel="stylesheet" href="{{ asset('css/store-footer.css') }}?v=2">
 </head>
@@ -40,7 +40,7 @@
                 <a href="{{ route('shop.home') }}#collection">All products</a>
                 <a href="{{ route('shop.home') }}#featured">Featured</a>
                 @foreach($categories ?? [] as $category)
-                    <a class="more-category-link{{ $loop->iteration <= 3 ? ' more-category-primary' : '' }}" href="{{ route('shop.home', ['category' => $category->slug]) }}#collection">{{ $category->name }}</a>
+                    <a class="more-category-link" href="{{ route('shop.home', ['category' => $category->slug]) }}#collection">{{ $category->name }}</a>
                 @endforeach
                 <a class="more-whatsapp" href="https://wa.me/{{ config('shop.whatsapp_number') }}?text={{ urlencode('Hello BEK24Store, I would like help choosing a product.') }}" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp</a>
             </div>
@@ -60,9 +60,9 @@
                 @foreach(($categories ?? collect())->skip(3) as $category)
                     <a href="{{ route('shop.home', ['category' => $category->slug]) }}#collection">{{ $category->name }}</a>
                 @endforeach
-                <a class="more-whatsapp" href="https://wa.me/{{ config('shop.whatsapp_number') }}?text={{ urlencode('Hello BEK24Store, I would like help choosing a product.') }}" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp</a>
             </div>
         </details>
+        <a class="store-nav-whatsapp" href="https://wa.me/{{ config('shop.whatsapp_number') }}?text={{ urlencode('Hello BEK24Store, I would like help choosing a product.') }}" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp</a>
     </div>
 </nav>
 

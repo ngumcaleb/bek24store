@@ -8,8 +8,8 @@ body:not(.storefront-home) .store-main{padding-top:98px}
 .store-nav.is-scrolled{background:#fff;border-bottom:1px solid #dce5ef;box-shadow:0 4px 14px rgba(20,42,72,.08)}
 .storefront-home:has(.home-hero) .store-header.is-scrolled{background:#fff;color:#26364a;box-shadow:0 3px 16px rgba(20,42,72,.12)}
 .storefront-home:has(.home-hero) .store-nav.is-scrolled{background:#fff;border-bottom:1px solid #dce5ef;box-shadow:0 4px 14px rgba(20,42,72,.08)}
-.store-nav.is-scrolled .store-nav-inner a,.store-nav.is-scrolled .store-nav-contact{color:#26364a}
-.store-nav.is-scrolled .store-nav-inner a:hover,.store-nav.is-scrolled .store-nav-contact:hover{color:#0078fd}
+.store-nav.is-scrolled .store-nav-inner a,.store-nav.is-scrolled .store-nav-whatsapp{color:#26364a}
+.store-nav.is-scrolled .store-nav-inner a:hover,.store-nav.is-scrolled .store-nav-whatsapp:hover{color:#0078fd}
 .store-nav.is-scrolled .store-more-desktop summary{border-color:#d6e1ee;background:#fff;color:#26364a;backdrop-filter:none}
 .store-more-menu .more-category-primary{display:none}
 .store-more-mobile{display:none}
@@ -17,8 +17,9 @@ body:not(.storefront-home) .store-main{padding-top:98px}
 .store-more-desktop summary{height:38px;min-width:88px;gap:8px;padding:0 12px;font-size:11px}
 .storefront-home:has(.home-hero) .store-more-desktop{position:relative;top:auto;right:auto;transform:none}
 .storefront-home:has(.home-hero) .store-more-desktop summary{height:40px}
-.store-nav-contact{flex:0 0 auto;margin-left:auto;color:#fff;font-size:11px;font-weight:600}
-.store-nav-contact:hover{color:#8ec5ff}
+.store-nav-whatsapp{flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;margin-left:auto;color:#fff;font-size:12px;font-weight:700}
+.store-nav-whatsapp i{color:#20c878;font-size:17px}
+.store-nav-whatsapp:hover{color:#b9dcff}
 .storefront-home:has(.home-hero) .store-nav-inner{justify-content:flex-start;padding:0 0 0 190px}
 @media(min-width:761px){.store-nav-inner{overflow:visible}}
 @media(max-width:760px){
@@ -34,5 +35,8 @@ body:not(.storefront-home) .store-main{padding-top:98px}
     .store-more-menu .more-category-primary{display:flex}
     .store-more-desktop{display:none}
     .store-more-mobile{display:block;margin-left:auto}
+    .store-more-mobile{position:relative;z-index:90}
+    .store-more-mobile .store-more-menu{right:0;width:min(300px,calc(100vw - 16px));max-height:calc(100dvh - 76px);overflow-y:auto;overscroll-behavior:contain}
+    .store-more-mobile .store-more-menu .more-category-link{display:flex;white-space:normal;line-height:1.35}
     .storefront-home:has(.home-hero) .store-header.is-scrolled{background:#fff}
 }
