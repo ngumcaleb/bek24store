@@ -18,7 +18,7 @@
     <link rel="stylesheet" href="{{ asset('css/responsive-type.css') }}?v=5">
     <link rel="stylesheet" href="{{ asset('css/sticky-header.css') }}?v=10">
     <link rel="stylesheet" href="{{ asset('css/hero-fonts.css') }}?v=2">
-    <link rel="stylesheet" href="{{ asset('css/store-footer.css') }}?v=3">
+    <link rel="stylesheet" href="{{ asset('css/store-footer.css') }}?v=4">
 </head>
 <body class="storefront-body {{ request()->routeIs('shop.home') ? 'storefront-home' : '' }}">
 <header class="store-header">
