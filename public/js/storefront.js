@@ -139,6 +139,29 @@ document.querySelectorAll('[data-picks-carousel]').forEach((carousel) => {
 
 const stickyHeader = document.querySelector('.store-header');
 const stickyNav = document.querySelector('.store-nav');
+const closeOpenMenus = (except = null) => {
+    document.querySelectorAll('.store-more[open]').forEach((menu) => {
+        if (menu !== except) menu.removeAttribute('open');
+    });
+};
+
+document.addEventListener('pointerdown', (event) => {
+    if (!event.target.closest('.store-more')) closeOpenMenus();
+});
+
+document.addEventListener('click', (event) => {
+    const menuLink = event.target.closest('.store-more-menu a');
+    if (menuLink) closeOpenMenus();
+});
+
+document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    const openMenu = document.querySelector('.store-more[open]');
+    if (!openMenu) return;
+    closeOpenMenus();
+    openMenu.querySelector('summary')?.focus();
+});
+
 if (stickyHeader) {
     let scrollUpdatePending = false;
     const updateStickyHeader = () => {

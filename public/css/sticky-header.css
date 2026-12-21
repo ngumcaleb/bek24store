@@ -8,6 +8,9 @@ body:not(.storefront-home) .store-main{padding-top:98px}
 .store-nav.is-scrolled{background:#fff;border-bottom:1px solid #dce5ef;box-shadow:0 4px 14px rgba(20,42,72,.08)}
 .storefront-home:has(.home-hero) .store-header.is-scrolled{background:#fff;color:#26364a;box-shadow:0 3px 16px rgba(20,42,72,.12)}
 .storefront-home:has(.home-hero) .store-nav.is-scrolled{background:#fff;border-bottom:1px solid #dce5ef;box-shadow:0 4px 14px rgba(20,42,72,.08)}
+.storefront-home:has(.home-hero) .store-nav{z-index:75;pointer-events:none}
+.storefront-home:has(.home-hero) .store-nav-inner{pointer-events:none}
+.storefront-home:has(.home-hero) .store-nav-inner>a,.storefront-home:has(.home-hero) .store-more-desktop{pointer-events:auto}
 .store-nav.is-scrolled .store-nav-inner a,.store-nav.is-scrolled .store-nav-whatsapp{color:#26364a}
 .store-nav.is-scrolled .store-nav-inner a:hover,.store-nav.is-scrolled .store-nav-whatsapp:hover{color:#0078fd}
 .store-nav.is-scrolled .store-more-desktop summary{border-color:#d6e1ee;background:#fff;color:#26364a;backdrop-filter:none}
