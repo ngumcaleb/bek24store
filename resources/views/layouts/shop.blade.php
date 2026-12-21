@@ -18,7 +18,7 @@
     <link rel="stylesheet" href="{{ asset('css/responsive-type.css') }}?v=5">
     <link rel="stylesheet" href="{{ asset('css/sticky-header.css') }}?v=10">
     <link rel="stylesheet" href="{{ asset('css/hero-fonts.css') }}?v=2">
-    <link rel="stylesheet" href="{{ asset('css/store-footer.css') }}?v=2">
+    <link rel="stylesheet" href="{{ asset('css/store-footer.css') }}?v=3">
 </head>
 <body class="storefront-body {{ request()->routeIs('shop.home') ? 'storefront-home' : '' }}">
 <header class="store-header">
@@ -83,7 +83,12 @@
             </nav>
             <div class="store-footer-contact"><span>Need a hand?</span><a class="store-footer-whatsapp" href="https://wa.me/{{ config('shop.whatsapp_number') }}?text={{ urlencode('Hello BEK24Store, I have a question.') }}" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Chat with us</a></div>
         </div>
-        <div class="store-footer-bottom"><span>© {{ now()->year }} Store</span><span>Smart and reliable, every day.</span></div>
+        <div class="store-footer-bottom">
+            <span class="store-footer-copyright">© {{ now()->year }} BEK24Store. All rights reserved.</span>
+            <a class="store-footer-credit" href="https://virdic.com" target="_blank" rel="noopener noreferrer" aria-label="Built by Virdic Technologies">
+                <span>Built by</span><img src="{{ asset('images/virdic-logo.png') }}" alt="">
+            </a>
+        </div>
     </div>
 </footer>
 
