@@ -1,5 +1,5 @@
 @extends('layouts.shop')
-@section('title', 'BEK24Store &mdash; Smart and reliable')
+@section('title', 'BEK24Store — Smart and reliable')
 @section('content')
 @php($heroProduct = $featured->first() ?? $products->first())
 
