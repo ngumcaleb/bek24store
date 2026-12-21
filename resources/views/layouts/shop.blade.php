@@ -18,7 +18,7 @@
     <link rel="stylesheet" href="{{ asset('css/responsive-type.css') }}?v=5">
     <link rel="stylesheet" href="{{ asset('css/sticky-header.css') }}?v=10">
     <link rel="stylesheet" href="{{ asset('css/hero-fonts.css') }}?v=2">
-    <link rel="stylesheet" href="{{ asset('css/store-footer.css') }}?v=4">
+    <link rel="stylesheet" href="{{ asset('css/store-footer.css') }}?v=5">
 </head>
 <body class="storefront-body {{ request()->routeIs('shop.home') ? 'storefront-home' : '' }}">
 <header class="store-header">
@@ -74,14 +74,13 @@
             <div class="store-footer-about">
                 <a class="store-footer-brand" href="{{ route('shop.home') }}"><img src="{{ asset('images/bek24store-logo.png') }}" alt=""><span>Store</span></a>
                 <p>Smart and reliable.</p>
-                <small>Find what you need, or ask us before you choose.</small>
             </div>
             <nav class="store-footer-links" aria-label="Footer links">
                 <a href="{{ route('shop.home') }}#collection">Shop products</a>
                 <a href="{{ route('shop.home') }}#featured">Featured products</a>
                 <a href="{{ route('login') }}">Admin sign in</a>
             </nav>
-            <div class="store-footer-contact"><span>Need a hand?</span><a class="store-footer-whatsapp" href="https://wa.me/{{ config('shop.whatsapp_number') }}?text={{ urlencode('Hello BEK24Store, I have a question.') }}" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Chat with us</a></div>
+            <div class="store-footer-contact"><a class="store-footer-whatsapp" href="https://wa.me/{{ config('shop.whatsapp_number') }}?text={{ urlencode('Hello BEK24Store, I have a question.') }}" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Chat with us</a></div>
         </div>
         <div class="store-footer-bottom">
             <span class="store-footer-copyright">© {{ now()->year }} BEK24Store. All rights reserved.</span>
