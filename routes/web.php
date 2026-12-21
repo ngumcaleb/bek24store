@@ -12,7 +12,6 @@ Route::get('/', [ShopController::class, 'index'])->name('shop.home');
 Route::get('/search/suggestions', [ShopController::class, 'suggestions'])->middleware('throttle:storefront-suggestions')->name('shop.search.suggestions');
 Route::get('/products/{product:slug}/related', [ShopController::class, 'related'])->middleware('throttle:storefront-related')->name('shop.products.related');
 Route::get('/products/{product:slug}', [ShopController::class, 'show'])->name('shop.products.show');
-Route::get('/contact', [ShopController::class, 'contact'])->name('shop.contact');
 
 Route::middleware('guest')->group(function () {
     Route::get('/admin/login', [LoginController::class, 'create'])->name('login');

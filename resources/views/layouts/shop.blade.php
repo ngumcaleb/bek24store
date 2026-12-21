@@ -19,7 +19,6 @@
     <link rel="stylesheet" href="{{ asset('css/sticky-header.css') }}?v=8">
     <link rel="stylesheet" href="{{ asset('css/hero-fonts.css') }}?v=2">
     <link rel="stylesheet" href="{{ asset('css/store-footer.css') }}?v=2">
-    <link rel="stylesheet" href="{{ asset('css/contact-page.css') }}?v=2">
 </head>
 <body class="storefront-body {{ request()->routeIs('shop.home') ? 'storefront-home' : '' }}">
 <header class="store-header">
@@ -43,7 +42,6 @@
                 @foreach($categories ?? [] as $category)
                     <a class="more-category-link{{ $loop->iteration <= 3 ? ' more-category-primary' : '' }}" href="{{ route('shop.home', ['category' => $category->slug]) }}#collection">{{ $category->name }}</a>
                 @endforeach
-                <a href="{{ route('shop.contact') }}">Contact us</a>
                 <a class="more-whatsapp" href="https://wa.me/{{ config('shop.whatsapp_number') }}?text={{ urlencode('Hello BEK24Store, I would like help choosing a product.') }}" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp</a>
             </div>
         </details>
@@ -65,7 +63,6 @@
                 <a class="more-whatsapp" href="https://wa.me/{{ config('shop.whatsapp_number') }}?text={{ urlencode('Hello BEK24Store, I would like help choosing a product.') }}" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp</a>
             </div>
         </details>
-        <a class="store-nav-contact" href="{{ route('shop.contact') }}">Contact</a>
     </div>
 </nav>
 
@@ -81,7 +78,7 @@
             </div>
             <nav class="store-footer-links" aria-label="Footer links">
                 <a href="{{ route('shop.home') }}#collection">Shop products</a>
-                <a href="{{ route('shop.contact') }}">Contact us</a>
+                <a href="{{ route('shop.home') }}#featured">Featured products</a>
                 <a href="{{ route('login') }}">Admin sign in</a>
             </nav>
             <div class="store-footer-contact"><span>Need a hand?</span><a class="store-footer-whatsapp" href="https://wa.me/{{ config('shop.whatsapp_number') }}?text={{ urlencode('Hello BEK24Store, I have a question.') }}" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Chat with us</a></div>

@@ -107,5 +107,4 @@ class ShopController extends Controller
         return response()->json($related);
     }
 
-    public function contact() { return view('shop.contact'); }
 }
