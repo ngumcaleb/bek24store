@@ -1,7 +1,7 @@
 /* Keep the storefront navigation available without covering page content. */
 .store-header{position:fixed;top:0;left:0;right:0;z-index:60;width:100%}
-.store-nav{position:fixed;top:54px;left:0;right:0;z-index:55;width:100%}
-body:not(.storefront-home) .store-main{padding-top:90px}
+.store-nav{position:fixed;top:62px;left:0;right:0;z-index:55;width:100%}
+body:not(.storefront-home) .store-main{padding-top:98px}
 .storefront-home:has(.home-hero) .store-header{position:fixed;inset:0 0 auto;z-index:70}
 .storefront-home:has(.home-hero) .store-nav{position:fixed;inset:0 0 auto;z-index:65}
 .store-header.is-scrolled{background:#fff;color:#26364a;box-shadow:0 3px 16px rgba(20,42,72,.12)}
